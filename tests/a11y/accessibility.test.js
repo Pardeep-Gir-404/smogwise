@@ -48,6 +48,7 @@ describe('WCAG 2.1 AA Accessibility (jest-axe)', () => {
       document.getElementById('plan-output'),
       '## Morning Routine\n- Keep children indoors before 10 AM\n  Impact: Cuts morning exposure ~40%.'
     );
+    document.body.dataset.aqiBand = 'very_unhealthy';
     document.getElementById('medical-urgent-alert').classList.remove('hidden');
 
     renderChatLog(document.getElementById('chat-log'), [

@@ -26,6 +26,7 @@ const state = {
   planText: '',
   chatHistory: [],
   debounceTimer: null,
+  toastTimer: null,
 };
 
 function getManualCategory(usAqi) {
@@ -120,6 +121,25 @@ function showAlert(message) {
   banner.classList.remove('hidden');
 }
 
+function showToast(message) {
+  const toast = document.getElementById('toast-region');
+  if (!toast) {
+    return;
+  }
+  clearTimeout(state.toastTimer);
+  toast.textContent = message;
+  toast.classList.remove('hidden');
+  state.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+}
+
+function applyAirState(data) {
+  state.location = data.location;
+  state.air = data.air;
+  document.body.dataset.aqiBand = data.air.category.key;
+  renderAirCard(document.getElementById('air-status'), data);
+  updateMedicalUrgencyBanner();
+}
+
 function updateMedicalUrgencyBanner() {
   const banner = document.getElementById('medical-urgent-alert');
   if (!banner) {
@@ -129,6 +149,49 @@ function updateMedicalUrgencyBanner() {
   const hasCondition = document.getElementById('vuln-conditions')?.checked;
   const hasPregnancy = document.getElementById('vuln-pregnancy')?.checked;
   banner.classList.toggle('hidden', !(hasHighAqi || hasCondition || hasPregnancy));
+}
+
+function setActiveStep(sectionId) {
+  for (const pill of document.querySelectorAll('.step-pill[data-step]')) {
+    const active = pill.dataset.step === sectionId;
+    pill.classList.toggle('is-active', active);
+    if (active) {
+      pill.setAttribute('aria-current', 'step');
+    } else {
+      pill.removeAttribute('aria-current');
+    }
+  }
+}
+
+function bindStepperAndReveal() {
+  for (const pill of document.querySelectorAll('.step-pill[data-step]')) {
+    pill.addEventListener('click', () => setActiveStep(pill.dataset.step));
+  }
+
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  if (reducedMotion || typeof window.IntersectionObserver !== 'function') {
+    return;
+  }
+
+  const sections = document.querySelectorAll('.reveal-section');
+  for (const sec of sections) {
+    sec.classList.add('is-pending');
+  }
+
+  const observer = new window.IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-pending');
+          setActiveStep(entry.target.id);
+        }
+      }
+    },
+    { threshold: 0.25 }
+  );
+  for (const sec of sections) {
+    observer.observe(sec);
+  }
 }
 
 async function runImpactCalculation() {
@@ -155,10 +218,7 @@ async function selectAirLocation(params) {
 
   try {
     const data = await fetchAirApi(params);
-    state.location = data.location;
-    state.air = data.air;
-    renderAirCard(airContainer, data);
-    updateMedicalUrgencyBanner();
+    applyAirState(data);
     await runImpactCalculation();
   } catch (err) {
     showAlert(`${err.message} You can enter PM2.5 or AQI manually below.`);
@@ -181,11 +241,7 @@ async function applySampleHousehold() {
   try {
     await selectAirLocation({ city: 'Delhi' });
   } catch {
-    const fallback = computeLocalAirFromManual(SAMPLE_AIR_READING, 'Delhi');
-    state.location = fallback.location;
-    state.air = fallback.air;
-    renderAirCard(document.getElementById('air-status'), fallback);
-    updateMedicalUrgencyBanner();
+    applyAirState(computeLocalAirFromManual(SAMPLE_AIR_READING, 'Delhi'));
   }
 }
 
@@ -238,11 +294,7 @@ function bindManualAqiPanel() {
       return;
     }
     showAlert('');
-    const manual = computeLocalAirFromManual({ pm25, usAqi });
-    state.location = manual.location;
-    state.air = manual.air;
-    renderAirCard(document.getElementById('air-status'), manual);
-    updateMedicalUrgencyBanner();
+    applyAirState(computeLocalAirFromManual({ pm25, usAqi }));
     await runImpactCalculation();
   });
 }
@@ -325,6 +377,7 @@ function bindPlanGeneration() {
               !isSpeechSupported() || !state.planText;
             document.getElementById('copy-plan-btn').disabled = !state.planText;
             document.getElementById('print-plan-btn').disabled = !state.planText;
+            setActiveStep('section-plan');
           },
         }
       );
@@ -371,12 +424,12 @@ function bindPlanActions() {
       return;
     }
     await navigator.clipboard.writeText(state.planText);
-    copyBtn.textContent = t('copiedBtn', 'Copied!');
-    setTimeout(() => {
-      copyBtn.textContent = t('copyBtn', 'Copy Checklist');
-    }, 1500);
+    showToast(t('copiedBtn', 'Copied!'));
   });
-  document.getElementById('print-plan-btn').addEventListener('click', () => window.print());
+  document.getElementById('print-plan-btn').addEventListener('click', () => {
+    showToast(t('printToast', 'Opening print view for your Smogwise checklist.'));
+    window.print();
+  });
 }
 
 function bindChat() {
@@ -451,6 +504,7 @@ function bindControlsAndImpact() {
 
 function init() {
   bindControlsAndImpact();
+  bindStepperAndReveal();
   bindCitySearch();
   bindPlanGeneration();
   bindPlanActions();

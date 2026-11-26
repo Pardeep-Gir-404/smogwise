@@ -26,6 +26,15 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
 
     dom.window.matchMedia = jest.fn().mockReturnValue({ matches: false });
     dom.window.print = jest.fn();
+    let ioCallback = null;
+    dom.window.IntersectionObserver = class MockObserver {
+      constructor(cb) {
+        ioCallback = cb;
+      }
+      observe(target) {
+        ioCallback?.([{ isIntersecting: true, target }]);
+      }
+    };
     Object.defineProperty(dom.window.navigator, 'clipboard', {
       value: { writeText: jest.fn().mockResolvedValue(undefined) },
       configurable: true,
@@ -133,13 +142,20 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
     langSelect.dispatchEvent(new dom.window.Event('change'));
     await new Promise((r) => setTimeout(r, 20));
 
-    // Sample household button
+    // Sample household button & AQI-reactive body attribute
     document.getElementById('sample-household-btn').click();
     await new Promise((r) => setTimeout(r, 40));
     expect(document.getElementById('vuln-children').checked).toBe(true);
+    expect(document.body.dataset.aqiBand).toBe('very_unhealthy');
     expect(document.getElementById('medical-urgent-alert').classList.contains('hidden')).toBe(
       false
     );
+
+    // Stepper navigation click
+    document.querySelector('.step-pill[data-step="section-plan"]').click();
+    expect(
+      document.querySelector('.step-pill[data-step="section-plan"]').getAttribute('aria-current')
+    ).toBe('step');
 
     // Quick city chip click
     document.querySelector('.btn-chip[data-city="Delhi"]').click();
@@ -172,6 +188,7 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
     document.getElementById('copy-plan-btn').click();
     await new Promise((r) => setTimeout(r, 15));
     expect(dom.window.navigator.clipboard.writeText).toHaveBeenCalled();
+    expect(document.getElementById('toast-region').classList.contains('hidden')).toBe(false);
     document.getElementById('print-plan-btn').click();
     expect(dom.window.print).toHaveBeenCalled();
 

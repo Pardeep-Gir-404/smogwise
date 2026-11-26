@@ -66,6 +66,28 @@ export function el(tag, attrs = {}, children = []) {
 }
 
 /**
+ * Creates a small `<svg><use href="#..."></use></svg>` sprite reference safely.
+ *
+ * @param {string} symbolId ID of `<symbol>` in the inline SVG sprite.
+ * @param {string} [className=''] Optional CSS class.
+ * @returns {SVGElement}
+ */
+export function useIcon(symbolId, className = '') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  if (className) {
+    svg.setAttribute('class', className);
+  }
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', `#${symbolId}`);
+  svg.appendChild(use);
+  return svg;
+}
+
+/**
  * Creates an accessible inline SVG icon without innerHTML.
  *
  * @param {string} iconName Icon identifier from AQI category.

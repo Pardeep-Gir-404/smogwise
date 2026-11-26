@@ -11,38 +11,180 @@
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
+    <!-- Inline SVG symbol sprite (zero external CDNs, CSP-safe) -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="icon-smogwise" viewBox="0 0 24 24">
+          <path
+            d="M17 5C9.5 6.5 6 11.5 5 18c4.5 0 9-1.5 11.5-5 1.8-2.5 2-5.5.5-8Z"
+            fill="currentColor"
+          />
+          <path
+            d="M3 20c3 0 4.5-1.5 7.5-1.5s4.5 1.5 7.5 1.5 2.5-.8 3-1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <path
+            d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.2 4.2 1.4-1.4-4.2-4.2A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-pm25" viewBox="0 0 24 24">
+          <circle cx="8" cy="12" r="3" fill="currentColor" />
+          <circle cx="16" cy="8" r="2.2" fill="currentColor" />
+          <circle cx="15.5" cy="16.5" r="2.5" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-cigarette" viewBox="0 0 24 24">
+          <path
+            d="M2 14h15v4H2v-4Zm16 0h2v4h-2v-4Zm3 0h1v4h-1v-4Zm-3-3c0-1.6 1.4-2.3 1.4-3.8 0-.9-.5-1.6-1.2-2.2l1.2-1c1.1.9 1.8 2 1.8 3.2 0 1.9-1.4 2.8-1.4 3.8H18Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-who" viewBox="0 0 24 24">
+          <path
+            d="M12 2 4 5v6c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11V5l-8-3Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.6-4.6 1.4 1.4L11 16Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-child" viewBox="0 0 24 24">
+          <circle cx="12" cy="6.5" r="3" fill="currentColor" />
+          <path
+            d="M7.5 11.5c0-1.1.9-2 2-2h5c1.1 0 2 .9 2 2V16h-2v5h-5v-5h-2v-4.5Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-elderly" viewBox="0 0 24 24">
+          <circle cx="11" cy="5.5" r="2.5" fill="currentColor" />
+          <path
+            d="M9.5 9.5h3l2 4.5v7h-2v-6l-1.5-2.5v8.5H9v-7.5l-1.5 2.5-1.7-1L9.5 9.5ZM18 13v8h-1.6v-8a1.4 1.4 0 0 1 2.8 0h-1.2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-lung" viewBox="0 0 24 24">
+          <path
+            d="M11 3h2v6.2l3.8 2.4c1.9 1.2 3.2 3.3 3.2 5.6V19a2 2 0 0 1-2 2h-4a1 1 0 0 1-1-1v-7.6l-1-.6-1 .6V20a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2v-1.8c0-2.3 1.3-4.4 3.2-5.6L11 9.2V3Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-pregnant" viewBox="0 0 24 24">
+          <circle cx="12" cy="5" r="2.5" fill="currentColor" />
+          <path
+            d="M10 9h3.5c2 0 3.5 1.8 3.5 4.2 0 1.9-1.1 3.3-2.5 3.8V21h-4.5v-4.5H9V11c0-1.1.4-2 1-2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-outdoor" viewBox="0 0 24 24">
+          <path
+            d="M3 10h11a2.5 2.5 0 1 0-2.4-3.1l-1.9-.5A4.5 4.5 0 1 1 14 12H3v-2Zm0 4h14.5a2.5 2.5 0 1 1-2.3 3.4l1.8-.8A.6.6 0 1 0 17.5 16H3v-2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-morning" viewBox="0 0 24 24">
+          <path
+            d="M12 4v3m-6.4-.4 2.1 2.1m10.7-2.1-2.1 2.1M4 15h16M7 15a5 5 0 0 1 10 0M5 19h14"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="icon-commute" viewBox="0 0 24 24">
+          <path
+            d="M5 11l1.5-5h11L19 11v7h-2v-2H7v2H5v-7Zm2.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-evening" viewBox="0 0 24 24">
+          <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5 7 7 0 0 1-6-14.5Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-indoor" viewBox="0 0 24 24">
+          <path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-green" viewBox="0 0 24 24">
+          <path
+            d="M17 4C9.5 5 5.5 10.5 5 19c4.5 0 9.5-1.5 12-5.5C19 10 19 6.5 17 4Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-community" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="2.5" fill="currentColor" />
+          <circle cx="16" cy="9" r="2" fill="currentColor" />
+          <path
+            d="M4 18c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5H4Zm11 0c0-1.8 1.5-3.3 3.5-3.3 1 0 1.8.4 2.5 1V18h-6Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-impact" viewBox="0 0 24 24">
+          <path
+            d="M4 19h16v2H2V3h2v16Zm3-4 4-5 4 3 5-7 1.6 1.2-6.2 8.6-4-3-2.9 3.6L7 15Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-medical" viewBox="0 0 24 24">
+          <path
+            d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-speaker" viewBox="0 0 24 24">
+          <path
+            d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+          <path
+            d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24">
+          <path
+            d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3Zm-3 11H8v-5h8v5Zm2-16H6v4h12V3Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path
+            d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.3 8.2l-1.4-1.4-9.4 9.4Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-skyline" viewBox="0 0 180 72">
+          <rect x="10" y="34" width="22" height="32" rx="3" fill="currentColor" opacity="0.22" />
+          <rect x="38" y="22" width="26" height="44" rx="3" fill="currentColor" opacity="0.32" />
+          <rect x="70" y="28" width="20" height="38" rx="3" fill="currentColor" opacity="0.24" />
+          <rect x="96" y="16" width="28" height="50" rx="3" fill="currentColor" opacity="0.36" />
+          <rect x="130" y="30" width="24" height="36" rx="3" fill="currentColor" opacity="0.25" />
+          <path
+            d="M8 62c22-6 44 4 72-2s54 4 92-3"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
     <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to main content</a>
 
     <header class="site-header">
-      <div class="container header-inner">
+      <div class="haze-layer" aria-hidden="true">
+        <span class="haze-blob haze-blob--one"></span>
+        <span class="haze-blob haze-blob--two"></span>
+      </div>
+
+      <div class="container top-bar">
         <div class="brand">
-          <svg
-            class="brand-mark"
-            width="36"
-            height="36"
-            viewBox="0 0 36 36"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="18" cy="18" r="16" fill="currentColor" opacity="0.14" />
-            <path
-              d="M9 21c2.5-5 6.5-8 12-8 2.8 0 5.1.8 6 1.5-2.2 4.5-6.2 7.5-11.5 7.5-1.9 0-3.7-.3-5.2-1z"
-              fill="currentColor"
-            />
-            <path
-              d="M8 25c3 0 4.5-1.5 7.5-1.5S20 25 23 25s4.5-1.5 5-1.5"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              fill="none"
-            />
+          <svg class="brand-mark" width="32" height="32" aria-hidden="true" focusable="false">
+            <use href="#icon-smogwise"></use>
           </svg>
-          <div>
-            <h1 class="brand-title" data-i18n="appTitle">Smogwise</h1>
-            <p class="brand-tagline" data-i18n="tagline">
-              Be smogwise: breathe smarter, every day.
-            </p>
-          </div>
+          <span class="brand-name" data-i18n="appTitle">Smogwise</span>
         </div>
 
         <nav class="header-controls" aria-label="Display settings">
@@ -66,113 +208,159 @@
         </nav>
       </div>
 
-      <div class="container hero-bar">
+      <div class="container hero-content">
+        <h1 class="hero-headline" data-i18n="heroHeadline">Be smogwise</h1>
+        <p class="hero-tagline" data-i18n="tagline">Be smogwise: breathe smarter, every day.</p>
         <p class="hero-subtitle" data-i18n="heroSubtitle">
           Real-time winter smog intelligence, low-cost indoor air hacks, and personalised
           emission-saving routines for your household.
         </p>
+
+        <div class="hero-search-card">
+          <form id="city-search-form" class="search-form" novalidate>
+            <div class="field search-field">
+              <label for="city-search-input" data-i18n="citySearchLabel">Search city or town</label>
+              <div class="search-row">
+                <input
+                  id="city-search-input"
+                  type="search"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  autocomplete="off"
+                  maxlength="80"
+                  placeholder="Type city (e.g., Delhi, Lahore, Patna)..."
+                  data-i18n-placeholder="citySearchPlaceholder"
+                  aria-controls="city-suggestions"
+                  aria-expanded="false"
+                />
+                <button type="submit" class="btn btn-primary" data-i18n="searchButton">
+                  Check Air
+                </button>
+              </div>
+              <ul
+                id="city-suggestions"
+                class="suggestions-list hidden"
+                role="listbox"
+                aria-label="City suggestions"
+              ></ul>
+            </div>
+          </form>
+
+          <div class="quick-cities" aria-label="Quick city shortcuts">
+            <span class="muted-label" data-i18n="quickCitiesLabel">Quick examples:</span>
+            <button type="button" class="btn btn-chip" data-city="Delhi">Delhi</button>
+            <button type="button" class="btn btn-chip" data-city="Lahore">Lahore</button>
+            <button type="button" class="btn btn-chip" data-city="Lucknow">Lucknow</button>
+            <button type="button" class="btn btn-chip" data-city="Patna">Patna</button>
+            <button
+              type="button"
+              id="toggle-manual-btn"
+              class="btn btn-link"
+              aria-expanded="false"
+              aria-controls="manual-aqi-panel"
+              data-i18n="toggleManualAqi"
+            >
+              Enter AQI / PM2.5 manually
+            </button>
+          </div>
+
+          <form id="manual-aqi-panel" class="manual-panel hidden" novalidate>
+            <div class="manual-grid">
+              <div class="field">
+                <label for="manual-pm25-input" data-i18n="manualPm25Label"
+                  >Manual PM2.5 (ug/m3)</label
+                >
+                <input
+                  id="manual-pm25-input"
+                  type="number"
+                  min="0"
+                  max="1000"
+                  step="0.1"
+                  value="145"
+                />
+              </div>
+              <div class="field">
+                <label for="manual-aqi-input" data-i18n="manualAqiLabel"
+                  >Or Manual US AQI (0-500)</label
+                >
+                <input
+                  id="manual-aqi-input"
+                  type="number"
+                  min="0"
+                  max="500"
+                  step="1"
+                  placeholder="e.g. 197"
+                />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-secondary" data-i18n="applyManualBtn">
+              Use Manual Reading
+            </button>
+          </form>
+        </div>
       </div>
     </header>
 
+    <nav class="step-nav no-print" aria-label="Workflow steps">
+      <div class="container step-nav-list">
+        <a
+          class="step-pill is-active"
+          href="#section-air"
+          data-step="section-air"
+          aria-current="step"
+          data-i18n="stepNav1"
+          >1. City</a
+        >
+        <a
+          class="step-pill"
+          href="#section-profile"
+          data-step="section-profile"
+          data-i18n="stepNav2"
+          >2. Household</a
+        >
+        <a class="step-pill" href="#section-plan" data-step="section-plan" data-i18n="stepNav3"
+          >3. Plan</a
+        >
+        <a class="step-pill" href="#section-chat" data-step="section-chat" data-i18n="stepNav4"
+          >4. Ask</a
+        >
+        <a class="step-pill" href="#section-impact" data-step="section-impact" data-i18n="stepNav5"
+          >5. Impact</a
+        >
+      </div>
+    </nav>
+
     <main id="main-content" class="container main-grid" tabindex="-1">
       <div id="global-alert" class="alert-banner hidden" role="alert" aria-live="assertive"></div>
+      <div id="toast-region" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-      <!-- SECTION 1: CITY SEARCH & LIVE AQI -->
-      <section class="card" aria-labelledby="air-heading">
-        <h2 id="air-heading" data-i18n="airSectionTitle">1. Check Your Local Air Quality</h2>
-
-        <form id="city-search-form" class="search-form" novalidate>
-          <div class="field search-field">
-            <label for="city-search-input" data-i18n="citySearchLabel">Search city or town</label>
-            <div class="search-row">
-              <input
-                id="city-search-input"
-                type="search"
-                role="combobox"
-                aria-autocomplete="list"
-                autocomplete="off"
-                maxlength="80"
-                placeholder="Type city (e.g., Delhi, Lahore, Patna)..."
-                data-i18n-placeholder="citySearchPlaceholder"
-                aria-controls="city-suggestions"
-                aria-expanded="false"
-              />
-              <button type="submit" class="btn btn-primary" data-i18n="searchButton">
-                Check Air
-              </button>
-            </div>
-            <ul
-              id="city-suggestions"
-              class="suggestions-list hidden"
-              role="listbox"
-              aria-label="City suggestions"
-            ></ul>
-          </div>
-        </form>
-
-        <div class="quick-cities" aria-label="Quick city shortcuts">
-          <span class="muted-label" data-i18n="quickCitiesLabel">Quick examples:</span>
-          <button type="button" class="btn btn-chip" data-city="Delhi">Delhi</button>
-          <button type="button" class="btn btn-chip" data-city="Lahore">Lahore</button>
-          <button type="button" class="btn btn-chip" data-city="Lucknow">Lucknow</button>
-          <button type="button" class="btn btn-chip" data-city="Patna">Patna</button>
-          <button
-            type="button"
-            id="toggle-manual-btn"
-            class="btn btn-link"
-            aria-expanded="false"
-            aria-controls="manual-aqi-panel"
-            data-i18n="toggleManualAqi"
-          >
-            Enter AQI / PM2.5 manually
-          </button>
+      <!-- SECTION 1: LIVE AQI HERO -->
+      <section id="section-air" class="card reveal-section" aria-labelledby="air-heading">
+        <div class="section-title-row">
+          <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
+            <use href="#icon-search"></use>
+          </svg>
+          <h2 id="air-heading" data-i18n="airSectionTitle">1. Check Your Local Air Quality</h2>
         </div>
-
-        <form id="manual-aqi-panel" class="manual-panel hidden" novalidate>
-          <div class="manual-grid">
-            <div class="field">
-              <label for="manual-pm25-input" data-i18n="manualPm25Label"
-                >Manual PM2.5 (ug/m3)</label
-              >
-              <input
-                id="manual-pm25-input"
-                type="number"
-                min="0"
-                max="1000"
-                step="0.1"
-                value="145"
-              />
-            </div>
-            <div class="field">
-              <label for="manual-aqi-input" data-i18n="manualAqiLabel"
-                >Or Manual US AQI (0-500)</label
-              >
-              <input
-                id="manual-aqi-input"
-                type="number"
-                min="0"
-                max="500"
-                step="1"
-                placeholder="e.g. 197"
-              />
-            </div>
-          </div>
-          <button type="submit" class="btn btn-secondary" data-i18n="applyManualBtn">
-            Use Manual Reading
-          </button>
-        </form>
 
         <div id="air-status" class="air-card-container" aria-live="polite">
           <div class="empty-guide">
+            <svg
+              class="empty-illustration"
+              width="180"
+              height="72"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="#icon-skyline"></use>
+            </svg>
             <h3 data-i18n="howItWorksTitle">How Smogwise works</h3>
             <ol class="guide-steps">
               <li data-i18n="step1Guide">
-                1. Check live AQI for your city (or enter PM2.5 manually).
+                Check live AQI for your city (or enter PM2.5 manually).
               </li>
-              <li data-i18n="step2Guide">
-                2. Share optional health, commute, and cooking details.
-              </li>
-              <li data-i18n="step3Guide">3. Get Impact-tagged daily routines and CO2 savings.</li>
+              <li data-i18n="step2Guide">Share optional health, commute, and cooking details.</li>
+              <li data-i18n="step3Guide">Get Impact-tagged daily routines and CO2 savings.</li>
             </ol>
             <button
               type="button"
@@ -187,10 +375,15 @@
       </section>
 
       <!-- SECTION 2: HOUSEHOLD PROFILE -->
-      <section class="card" aria-labelledby="profile-heading">
-        <h2 id="profile-heading" data-i18n="profileSectionTitle">
-          2. Household Profile &amp; Lifestyle
-        </h2>
+      <section id="section-profile" class="card reveal-section" aria-labelledby="profile-heading">
+        <div class="section-title-row">
+          <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
+            <use href="#icon-indoor"></use>
+          </svg>
+          <h2 id="profile-heading" data-i18n="profileSectionTitle">
+            2. Household Profile &amp; Lifestyle
+          </h2>
+        </div>
 
         <form id="profile-form" class="profile-form" novalidate>
           <div class="two-col">
@@ -231,16 +424,24 @@
                   class="chip-checkbox"
                   name="hasChildren"
                 />
-                <span class="chip-icon" aria-hidden="true">&#128118;</span>
+                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
+                  <use href="#icon-child"></use>
+                </svg>
                 <span class="chip-text" data-i18n="vulnChildren">Children at home</span>
-                <span class="chip-mark" aria-hidden="true"></span>
+                <span class="chip-mark" aria-hidden="true">
+                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
+                </span>
               </label>
 
               <label class="health-chip" for="vuln-elderly">
                 <input type="checkbox" id="vuln-elderly" class="chip-checkbox" name="hasElderly" />
-                <span class="chip-icon" aria-hidden="true">&#129491;</span>
+                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
+                  <use href="#icon-elderly"></use>
+                </svg>
                 <span class="chip-text" data-i18n="vulnElderly">Older adults (60+)</span>
-                <span class="chip-mark" aria-hidden="true"></span>
+                <span class="chip-mark" aria-hidden="true">
+                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
+                </span>
               </label>
 
               <label class="health-chip" for="vuln-conditions">
@@ -250,11 +451,15 @@
                   class="chip-checkbox"
                   name="hasRespiratoryOrHeartCondition"
                 />
-                <span class="chip-icon" aria-hidden="true">&#129729;</span>
+                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
+                  <use href="#icon-lung"></use>
+                </svg>
                 <span class="chip-text" data-i18n="vulnConditions"
                   >Asthma or other lung/heart condition</span
                 >
-                <span class="chip-mark" aria-hidden="true"></span>
+                <span class="chip-mark" aria-hidden="true">
+                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
+                </span>
               </label>
 
               <label class="health-chip" for="vuln-pregnancy">
@@ -264,9 +469,13 @@
                   class="chip-checkbox"
                   name="hasPregnancy"
                 />
-                <span class="chip-icon" aria-hidden="true">&#129328;</span>
+                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
+                  <use href="#icon-pregnant"></use>
+                </svg>
                 <span class="chip-text" data-i18n="vulnPregnancy">Pregnancy</span>
-                <span class="chip-mark" aria-hidden="true"></span>
+                <span class="chip-mark" aria-hidden="true">
+                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
+                </span>
               </label>
 
               <label class="health-chip" for="vuln-outdoor">
@@ -276,9 +485,13 @@
                   class="chip-checkbox"
                   name="hasOutdoorWorkers"
                 />
-                <span class="chip-icon" aria-hidden="true">&#127788;</span>
+                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
+                  <use href="#icon-outdoor"></use>
+                </svg>
                 <span class="chip-text" data-i18n="vulnOutdoor">Work outdoors</span>
-                <span class="chip-mark" aria-hidden="true"></span>
+                <span class="chip-mark" aria-hidden="true">
+                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
+                </span>
               </label>
             </div>
           </fieldset>
@@ -379,22 +592,28 @@
       </section>
 
       <!-- SECTION 3: AI PERSONALISED PLAN & PRINTABLE CHECKLIST -->
-      <section class="card card-wide" aria-labelledby="plan-heading">
+      <section
+        id="section-plan"
+        class="card card-wide reveal-section"
+        aria-labelledby="plan-heading"
+      >
         <div class="section-header-row">
-          <h2 id="plan-heading" data-i18n="planSectionTitle">
-            3. Your Personalised Smogwise Action Plan
-          </h2>
+          <div class="section-title-row">
+            <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
+              <use href="#icon-green"></use>
+            </svg>
+            <h2 id="plan-heading" data-i18n="planSectionTitle">
+              3. Your Personalised Smogwise Action Plan
+            </h2>
+          </div>
 
           <div class="plan-toolbar no-print">
             <span id="plan-source-badge" class="badge hidden"></span>
-            <button
-              type="button"
-              id="tts-play-btn"
-              class="btn btn-secondary"
-              disabled
-              data-i18n="speakPlayBtn"
-            >
-              Read Plan Aloud
+            <button type="button" id="tts-play-btn" class="btn btn-secondary" disabled>
+              <svg width="16" height="16" aria-hidden="true" focusable="false">
+                <use href="#icon-speaker"></use>
+              </svg>
+              <span data-i18n="speakPlayBtn">Read Plan Aloud</span>
             </button>
             <button
               type="button"
@@ -412,23 +631,17 @@
             >
               Stop Audio
             </button>
-            <button
-              type="button"
-              id="copy-plan-btn"
-              class="btn btn-secondary"
-              disabled
-              data-i18n="copyBtn"
-            >
-              Copy Checklist
+            <button type="button" id="copy-plan-btn" class="btn btn-secondary" disabled>
+              <svg width="16" height="16" aria-hidden="true" focusable="false">
+                <use href="#icon-copy"></use>
+              </svg>
+              <span data-i18n="copyBtn">Copy Checklist</span>
             </button>
-            <button
-              type="button"
-              id="print-plan-btn"
-              class="btn btn-secondary"
-              disabled
-              data-i18n="printBtn"
-            >
-              Print Checklist
+            <button type="button" id="print-plan-btn" class="btn btn-secondary" disabled>
+              <svg width="16" height="16" aria-hidden="true" focusable="false">
+                <use href="#icon-print"></use>
+              </svg>
+              <span data-i18n="printBtn">Print Checklist</span>
             </button>
           </div>
         </div>
@@ -448,6 +661,15 @@
 
         <div id="plan-output" class="plan-output" aria-live="polite" aria-busy="false">
           <div class="empty-guide">
+            <svg
+              class="empty-illustration"
+              width="180"
+              height="72"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="#icon-skyline"></use>
+            </svg>
             <h3 data-i18n="planEmptyTitle">Your tailored action cards will appear here</h3>
             <p class="placeholder-text" data-i18n="planEmptyBody">
               After checking air quality, Smogwise builds separate cards for Morning, School/Work,
@@ -457,7 +679,12 @@
         </div>
 
         <details class="medical-disclosure">
-          <summary data-i18n="medicalBannerTitle">When to see a doctor</summary>
+          <summary>
+            <svg class="section-icon" width="18" height="18" aria-hidden="true" focusable="false">
+              <use href="#icon-medical"></use>
+            </svg>
+            <span data-i18n="medicalBannerTitle">When to see a doctor</span>
+          </summary>
           <p data-i18n="medicalBannerBody">
             Smogwise offers educational guidance, not medical care. Seek urgent medical attention
             for shortness of breath at rest, chest pain or tightness, bluish lips or nails,
@@ -468,9 +695,18 @@
       </section>
 
       <!-- SECTION 4: FOLLOW-UP CHAT -->
-      <section class="card no-print" aria-labelledby="chat-heading">
+      <section
+        id="section-chat"
+        class="card reveal-section no-print"
+        aria-labelledby="chat-heading"
+      >
         <div class="section-header-row">
-          <h2 id="chat-heading" data-i18n="chatSectionTitle">4. Ask Follow-up Questions</h2>
+          <div class="section-title-row">
+            <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
+              <use href="#icon-community"></use>
+            </svg>
+            <h2 id="chat-heading" data-i18n="chatSectionTitle">4. Ask Follow-up Questions</h2>
+          </div>
           <button type="button" id="chat-clear-btn" class="btn btn-link" data-i18n="chatClearBtn">
             Clear Chat
           </button>
@@ -507,10 +743,15 @@
       </section>
 
       <!-- SECTION 5: IMPACT CALCULATOR -->
-      <section class="card" aria-labelledby="impact-heading">
-        <h2 id="impact-heading" data-i18n="impactSectionTitle">
-          5. Impact &amp; Sustainable Alternatives Calculator
-        </h2>
+      <section id="section-impact" class="card reveal-section" aria-labelledby="impact-heading">
+        <div class="section-title-row">
+          <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
+            <use href="#icon-impact"></use>
+          </svg>
+          <h2 id="impact-heading" data-i18n="impactSectionTitle">
+            5. Impact &amp; Sustainable Alternatives Calculator
+          </h2>
+        </div>
         <p class="muted-intro" data-i18n="impactIntro">
           Explore how current PM2.5 compares to cigarettes and WHO guidelines, and estimate CO2
           saved from sustainable winter choices.

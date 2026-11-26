@@ -1,27 +1,47 @@
-import { clearElement, createAqiIcon, el } from './dom.js';
+import { clearElement, createAqiIcon, el, useIcon } from './dom.js';
 import { t } from './i18n.js';
 
-function metricTile(label, value) {
+function metricTile(label, value, symbolId = '') {
+  const labelRow = symbolId
+    ? el('div', { className: 'metric-tile-head' }, [
+        useIcon(symbolId),
+        el('span', { className: 'metric-label', text: label }),
+      ])
+    : el('span', { className: 'metric-label', text: label });
+
   return el('div', { className: 'metric-tile' }, [
-    el('span', { className: 'metric-label', text: label }),
+    labelRow,
     el('span', { className: 'metric-value', text: value }),
   ]);
 }
 
-function createGaugeElement(air) {
-  const capped = Math.min(500, Math.max(0, Number(air.usAqi) || 0));
-  const bar = el('progress', {
-    className: `aqi-gauge-bar aqi-gauge-bar--${air.category.key}`,
-    max: '500',
-    value: String(capped),
-    'aria-label': `US AQI ${air.usAqi} out of 500`,
-  });
-  const scale = el('div', { className: 'aqi-gauge-scale' }, [
-    el('span', { text: '0 Good' }),
-    el('span', { text: '150 Unhealthy' }),
-    el('span', { text: '300+ Hazardous' }),
+function getRingStepClass(usAqi) {
+  const pct = Math.min(100, Math.max(0, Math.round(((Number(usAqi) || 0) / 500) * 20) * 5));
+  return `aqi-ring--p${pct}`;
+}
+
+function createAqiRing(air, badge) {
+  const ring = el(
+    'div',
+    {
+      className: `aqi-ring aqi-ring--${air.category.key} ${getRingStepClass(air.usAqi)}`,
+      role: 'img',
+      'aria-label': `US AQI ${air.usAqi} out of 500, ${air.category.label}`,
+    },
+    [
+      el('div', { className: 'aqi-ring-inner' }, [
+        el('span', { className: 'aqi-hero-number', text: String(air.usAqi) }),
+        el('span', { className: 'aqi-ring-unit', text: t('metricUsAqi', 'US AQI') }),
+      ]),
+    ]
+  );
+
+  const summary = el('div', { className: 'aqi-ring-summary' }, [
+    badge,
+    el('p', { text: air.category.meaning }),
   ]);
-  return el('div', { className: 'aqi-gauge-wrap' }, [bar, scale]);
+
+  return el('div', { className: 'aqi-ring-row' }, [ring, summary]);
 }
 
 /**
@@ -42,7 +62,7 @@ export function renderSkeletonLoader(container, label) {
 }
 
 /**
- * Renders the AQI hero card with big number, category icon+text, CSS gauge, and 3 stat tiles.
+ * Renders the AQI hero card with conic-gradient ring, category badge, and 3 icon stat tiles.
  *
  * @param {Element} container Target container element.
  * @param {object} data `{ location, air }` payload.
@@ -60,18 +80,16 @@ export function renderAirCard(container, { location, air }) {
       className: 'air-city-title',
       text: location.country ? `${location.name}, ${location.country}` : location.name,
     }),
-    badge,
-  ]);
-
-  const heroRow = el('div', { className: 'aqi-hero-row' }, [
-    el('span', { className: 'aqi-hero-number', text: String(air.usAqi) }),
-    el('span', { className: 'muted-label', text: t('metricUsAqi', 'US AQI') }),
   ]);
 
   const stats = el('div', { className: 'metrics-grid' }, [
-    metricTile(t('metricPm25', 'PM2.5'), `${air.pm25} ug/m3`),
-    metricTile(t('metricCigs', 'Cigarettes / day eq.'), `~${air.cigarettesPerDay}`),
-    metricTile(t('metricWho', 'WHO annual guideline'), `${air.whoAnnualMultiple}x`),
+    metricTile(t('metricPm25', 'PM2.5'), `${air.pm25} ug/m3`, 'icon-pm25'),
+    metricTile(
+      t('metricCigs', 'Cigarettes / day eq.'),
+      `~${air.cigarettesPerDay}`,
+      'icon-cigarette'
+    ),
+    metricTile(t('metricWho', 'WHO annual guideline'), `${air.whoAnnualMultiple}x`, 'icon-who'),
   ]);
 
   const pm10Note = air.pm10 !== null && air.pm10 !== undefined ? ` · PM10 ${air.pm10} ug/m3` : '';
@@ -83,16 +101,27 @@ export function renderAirCard(container, { location, air }) {
   container.appendChild(
     el('article', { className: 'air-hero-card' }, [
       header,
-      heroRow,
-      createGaugeElement(air),
+      createAqiRing(air, badge),
       stats,
-      el('p', { text: air.category.meaning }),
       sourceNote,
     ])
   );
 }
 
+function getSectionMeta(title) {
+  const lower = title.toLowerCase();
+  if (/morning|सुबह|ਸਵੇਰ/.test(lower)) return { key: 'morning', icon: 'icon-morning' };
+  if (/school|commute|स्कूल|ਸਕੂਲ/.test(lower)) return { key: 'commute', icon: 'icon-commute' };
+  if (/evening|शाम|ਸ਼ਾਮ/.test(lower)) return { key: 'evening', icon: 'icon-evening' };
+  if (/indoor|अंदर|ਅੰਦਰ/.test(lower)) return { key: 'indoor', icon: 'icon-indoor' };
+  if (/alternative|हरित|ਹਰਿਆਲੀ/.test(lower)) return { key: 'alternatives', icon: 'icon-green' };
+  if (/community|सामुदायिक|ਭਾਈਚਾਰਕ/.test(lower)) return { key: 'community', icon: 'icon-community' };
+  if (/impact|प्रभाव|ਪ੍ਰਭਾਵ/.test(lower)) return { key: 'impact', icon: 'icon-impact' };
+  return { key: 'medical', icon: 'icon-medical' };
+}
+
 function buildPlanSectionCard(title, items) {
+  const { key, icon } = getSectionMeta(title);
   const list = el('ul', { className: 'plan-checklist' });
   for (const item of items) {
     const bodyChildren = [el('div', { text: item.text })];
@@ -106,7 +135,10 @@ function buildPlanSectionCard(title, items) {
       ])
     );
   }
-  return el('article', { className: 'plan-section-card' }, [el('h3', { text: title }), list]);
+  return el('article', { className: `plan-section-card plan-section-card--${key}` }, [
+    el('div', { className: 'plan-card-title-row' }, [useIcon(icon), el('h3', { text: title })]),
+    list,
+  ]);
 }
 
 function parsePlanSections(planText) {
@@ -140,7 +172,7 @@ function parsePlanSections(planText) {
 }
 
 /**
- * Renders the generated plan as separate section cards with checkboxes and Impact callouts.
+ * Renders the generated plan as accented section cards with icons, checkboxes, and Impact callouts.
  *
  * @param {Element} container Target plan container.
  * @param {string} planText Raw markdown-lite plan text.
@@ -202,11 +234,11 @@ export function renderImpactResults(container, result) {
   clearElement(container);
 
   const summaryGrid = el('div', { className: 'metrics-grid' }, [
-    metricTile('Cigarettes / day eq.', `~${result.cigarettesPerDay}`),
-    metricTile('WHO annual (5 ug/m3)', `${result.whoAnnualMultiple}x`),
-    metricTile('WHO 24h (15 ug/m3)', `${result.whoDailyMultiple}x`),
-    metricTile('Est. CO2 saved / year', `~${result.annualCo2SavedKg} kg`),
-    metricTile('Est. CO2 saved / month', `~${result.monthlyCo2SavedKg} kg`),
+    metricTile('Cigarettes / day eq.', `~${result.cigarettesPerDay}`, 'icon-cigarette'),
+    metricTile('WHO annual (5 ug/m3)', `${result.whoAnnualMultiple}x`, 'icon-who'),
+    metricTile('WHO 24h (15 ug/m3)', `${result.whoDailyMultiple}x`, 'icon-who'),
+    metricTile('Est. CO2 saved / year', `~${result.annualCo2SavedKg} kg`, 'icon-impact'),
+    metricTile('Est. CO2 saved / month', `~${result.monthlyCo2SavedKg} kg`, 'icon-impact'),
   ]);
 
   const wrapper = el('div', { className: 'air-hero-card' }, [summaryGrid]);

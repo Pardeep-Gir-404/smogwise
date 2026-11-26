@@ -34,6 +34,10 @@ describe('Frontend ES modules (JSDOM)', () => {
     expect(svg.tagName.toLowerCase()).toBe('svg');
     expect(svg.querySelector('path')).not.toBeNull();
 
+    const { useIcon } = await import('../../public/js/dom.js');
+    const spriteIcon = useIcon('icon-pm25', 'metric-icon');
+    expect(spriteIcon.querySelector('use').getAttribute('href')).toBe('#icon-pm25');
+
     const parent = el('section', {}, [node, 'extra']);
     clearElement(parent);
     expect(parent.children).toHaveLength(0);
@@ -106,15 +110,34 @@ describe('Frontend ES modules (JSDOM)', () => {
     });
     expect(airContainer.textContent).toContain('Delhi, India');
     expect(airContainer.querySelector('.aqi-hero-number').textContent).toBe('230');
-    expect(airContainer.querySelector('progress.aqi-gauge-bar').getAttribute('value')).toBe('230');
+    expect(airContainer.querySelector('.aqi-ring').getAttribute('aria-label')).toContain('230');
 
     const planContainer = document.getElementById('plan-output');
     renderPlanOutput(
       planContainer,
-      '# Title\n## Morning Routine\n- Wet mop floors\n  Impact: Cuts dust 30%.\nSummary line.'
+      [
+        '# Title',
+        '## Morning Routine',
+        '- Wet mop floors',
+        '  Impact: Cuts dust 30%.',
+        '## School & Work Commute',
+        '- Wear N95',
+        '## Evening Routine',
+        '- Seal windows',
+        '## Indoor Air Hacks',
+        '- Avoid incense',
+        '## Greener Alternatives',
+        '- Metro commute',
+        '## Community Actions',
+        '- Carpool',
+        '## Your Impact',
+        '- Summary',
+        '## Medical Disclaimer',
+        '- See doctor',
+      ].join('\n')
     );
-    expect(planContainer.querySelectorAll('.plan-section-card')).toHaveLength(1);
-    expect(planContainer.querySelectorAll('.plan-item')).toHaveLength(1);
+    expect(planContainer.querySelectorAll('.plan-section-card')).toHaveLength(8);
+    expect(planContainer.querySelector('.plan-section-card--morning')).not.toBeNull();
     expect(planContainer.querySelector('.impact-callout').textContent).toContain('Impact:');
 
     const chatLog = document.getElementById('chat-log');
