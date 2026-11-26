@@ -150,7 +150,7 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
     document.getElementById('profile-form').dispatchEvent(new dom.window.Event('submit'));
     await new Promise((r) => setTimeout(r, 50));
     expect(document.getElementById('plan-output').textContent).toContain('Stay indoors');
-    expect(document.getElementById('plan-source-badge').textContent).toBe('Offline Rule Engine');
+    expect(document.getElementById('plan-source-badge').textContent).toBe('Offline rules');
 
     // Speech & print controls
     document.getElementById('tts-play-btn').click();

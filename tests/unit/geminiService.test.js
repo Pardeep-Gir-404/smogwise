@@ -23,6 +23,14 @@ const samplePlanInput = {
 };
 
 describe('GeminiService', () => {
+  test('initializes real GoogleGenAI client when GEMINI_API_KEY is provided', () => {
+    const service = createGeminiService({
+      apiKey: 'AIza-dummy-test-key',
+      model: 'gemini-2.5-flash',
+    });
+    expect(service.isConfigured()).toBe(true);
+  });
+
   test('falls back to deterministic rule engine when no API key is configured', async () => {
     const service = createGeminiService({ apiKey: '' });
     expect(service.isConfigured()).toBe(false);

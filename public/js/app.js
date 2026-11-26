@@ -291,8 +291,7 @@ function bindPlanGeneration() {
           },
           onDone(meta) {
             sourceBadge.classList.remove('hidden');
-            sourceBadge.textContent =
-              meta.source === 'gemini' ? 'Gemini AI' : 'Offline Rule Engine';
+            sourceBadge.textContent = meta.source === 'gemini' ? 'Gemini AI' : 'Offline rules';
             playBtn.disabled = !isSpeechSupported() || !state.planText;
             printBtn.disabled = !state.planText;
           },
