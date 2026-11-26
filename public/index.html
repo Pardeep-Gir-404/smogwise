@@ -163,10 +163,26 @@
         </form>
 
         <div id="air-status" class="air-card-container" aria-live="polite">
-          <p class="placeholder-text" data-i18n="aqiPlaceholder">
-            Search a city or enter a manual reading to view live PM2.5, AQI category, and health
-            equivalence.
-          </p>
+          <div class="empty-guide">
+            <h3 data-i18n="howItWorksTitle">How Smogwise works</h3>
+            <ol class="guide-steps">
+              <li data-i18n="step1Guide">
+                1. Check live AQI for your city (or enter PM2.5 manually).
+              </li>
+              <li data-i18n="step2Guide">
+                2. Share optional health, commute, and cooking details.
+              </li>
+              <li data-i18n="step3Guide">3. Get Impact-tagged daily routines and CO2 savings.</li>
+            </ol>
+            <button
+              type="button"
+              id="sample-household-btn"
+              class="btn btn-secondary"
+              data-i18n="trySampleBtn"
+            >
+              Try a sample household
+            </button>
+          </div>
         </div>
       </section>
 
@@ -203,29 +219,66 @@
           </div>
 
           <fieldset class="fieldset">
-            <legend data-i18n="vulnerableLegend">
-              Household vulnerabilities (select all that apply)
-            </legend>
-            <div class="checkbox-grid">
-              <label class="check-item">
-                <input type="checkbox" id="vuln-children" name="hasChildren" />
-                <span data-i18n="vulnChildren">Children</span>
+            <legend data-i18n="healthLegend">Health &amp; sensitivity (optional)</legend>
+            <p class="muted-label privacy-hint" data-i18n="healthPrivacyNote">
+              Optional. Used only to tailor your plan. Never stored.
+            </p>
+            <div class="health-chips-grid">
+              <label class="health-chip" for="vuln-children">
+                <input
+                  type="checkbox"
+                  id="vuln-children"
+                  class="chip-checkbox"
+                  name="hasChildren"
+                />
+                <span class="chip-icon" aria-hidden="true">&#128118;</span>
+                <span class="chip-text" data-i18n="vulnChildren">Children at home</span>
+                <span class="chip-mark" aria-hidden="true"></span>
               </label>
-              <label class="check-item">
-                <input type="checkbox" id="vuln-elderly" name="hasElderly" />
-                <span data-i18n="vulnElderly">Elderly adults (60+)</span>
+
+              <label class="health-chip" for="vuln-elderly">
+                <input type="checkbox" id="vuln-elderly" class="chip-checkbox" name="hasElderly" />
+                <span class="chip-icon" aria-hidden="true">&#129491;</span>
+                <span class="chip-text" data-i18n="vulnElderly">Older adults (60+)</span>
+                <span class="chip-mark" aria-hidden="true"></span>
               </label>
-              <label class="check-item">
-                <input type="checkbox" id="vuln-conditions" name="hasRespiratoryOrHeartCondition" />
-                <span data-i18n="vulnConditions">Asthma, heart, or lung condition</span>
+
+              <label class="health-chip" for="vuln-conditions">
+                <input
+                  type="checkbox"
+                  id="vuln-conditions"
+                  class="chip-checkbox"
+                  name="hasRespiratoryOrHeartCondition"
+                />
+                <span class="chip-icon" aria-hidden="true">&#129729;</span>
+                <span class="chip-text" data-i18n="vulnConditions"
+                  >Asthma or other lung/heart condition</span
+                >
+                <span class="chip-mark" aria-hidden="true"></span>
               </label>
-              <label class="check-item">
-                <input type="checkbox" id="vuln-pregnancy" name="hasPregnancy" />
-                <span data-i18n="vulnPregnancy">Pregnancy</span>
+
+              <label class="health-chip" for="vuln-pregnancy">
+                <input
+                  type="checkbox"
+                  id="vuln-pregnancy"
+                  class="chip-checkbox"
+                  name="hasPregnancy"
+                />
+                <span class="chip-icon" aria-hidden="true">&#129328;</span>
+                <span class="chip-text" data-i18n="vulnPregnancy">Pregnancy</span>
+                <span class="chip-mark" aria-hidden="true"></span>
               </label>
-              <label class="check-item">
-                <input type="checkbox" id="vuln-outdoor" name="hasOutdoorWorkers" />
-                <span data-i18n="vulnOutdoor">Outdoor workers</span>
+
+              <label class="health-chip" for="vuln-outdoor">
+                <input
+                  type="checkbox"
+                  id="vuln-outdoor"
+                  class="chip-checkbox"
+                  name="hasOutdoorWorkers"
+                />
+                <span class="chip-icon" aria-hidden="true">&#127788;</span>
+                <span class="chip-text" data-i18n="vulnOutdoor">Work outdoors</span>
+                <span class="chip-mark" aria-hidden="true"></span>
               </label>
             </div>
           </fieldset>
@@ -361,6 +414,15 @@
             </button>
             <button
               type="button"
+              id="copy-plan-btn"
+              class="btn btn-secondary"
+              disabled
+              data-i18n="copyBtn"
+            >
+              Copy Checklist
+            </button>
+            <button
+              type="button"
               id="print-plan-btn"
               class="btn btn-secondary"
               disabled
@@ -371,25 +433,38 @@
           </div>
         </div>
 
-        <div id="plan-output" class="plan-output" aria-live="polite" aria-busy="false">
-          <p class="placeholder-text" data-i18n="planPlaceholder">
-            Complete step 1 and click "Generate Personalised Plan" to receive a tailored
-            morning/work/evening routine, low-cost indoor hacks, sustainable alternatives, and
-            explicit Impact notes.
+        <div
+          id="medical-urgent-alert"
+          class="medical-urgent hidden"
+          role="status"
+          aria-live="polite"
+        >
+          <p data-i18n="medicalUrgentNotice">
+            Elevated risk detected (high AQI or respiratory/heart/pregnancy sensitivity): keep
+            rescue medication handy, stay indoors in cleaner air, and seek urgent care immediately
+            for breathlessness at rest, chest pain, or wheezing.
           </p>
         </div>
 
-        <div class="medical-banner" role="note" aria-labelledby="medical-title">
-          <h3 id="medical-title" data-i18n="medicalBannerTitle">
-            When to See a Doctor Immediately
-          </h3>
+        <div id="plan-output" class="plan-output" aria-live="polite" aria-busy="false">
+          <div class="empty-guide">
+            <h3 data-i18n="planEmptyTitle">Your tailored action cards will appear here</h3>
+            <p class="placeholder-text" data-i18n="planEmptyBody">
+              After checking air quality, Smogwise builds separate cards for Morning, School/Work,
+              Evening, Indoor Air Hacks, Greener Alternatives, Community Actions, and Your Impact.
+            </p>
+          </div>
+        </div>
+
+        <details class="medical-disclosure">
+          <summary data-i18n="medicalBannerTitle">When to see a doctor</summary>
           <p data-i18n="medicalBannerBody">
             Smogwise offers educational guidance, not medical care. Seek urgent medical attention
             for shortness of breath at rest, chest pain or tightness, bluish lips or nails,
             persistent wheezing, confusion/dizziness, or if an asthma rescue inhaler does not
             relieve symptoms.
           </p>
-        </div>
+        </details>
       </section>
 
       <!-- SECTION 4: FOLLOW-UP CHAT -->
@@ -494,7 +569,7 @@
     </main>
 
     <footer class="site-footer no-print">
-      <div class="container">
+      <div class="container footer-stack">
         <p data-i18n="footerNote">
           Smogwise · Open-Meteo live data · Server-side Gemini AI with deterministic offline
           fallback.
@@ -503,6 +578,10 @@
           Privacy Notice: Smogwise stores no profiles, chats, or personal data on the server and
           never logs user inputs or API keys. Only minimal air-quality context is sent to Gemini
           when generating your plan.
+        </p>
+        <p class="muted-label" data-i18n="footerMedical">
+          Medical Disclaimer: Educational guidance only — not a substitute for professional medical
+          advice.
         </p>
       </div>
     </footer>

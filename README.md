@@ -140,6 +140,21 @@ Accepts `{ pm25?, usAqi?, alternatives, commuteKmPerDay, householdSize }` and co
 
 ---
 
+## Live Demo & Screenshots
+
+- **Live Demo:** `<DEPLOYED_CLOUD_RUN_URL>` _(placeholder — deploy with the Cloud Run command below)_
+
+### Screenshots (Planned Capture Views)
+
+| View                            | Description                                                                                                                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AQI Hero Card & Empty Guide** | Shows the 3-step onboarding guide with "Try a sample household", then upgrades to the AQI hero number, category icon + text badge, CSS gauge bar, and 3 stat tiles (PM2.5, cigarette equivalence, WHO multiple). |
+| **Health & Sensitivity Chips**  | Accessible keyboard-navigable checkbox chips (`Children at home`, `Older adults (60+)`, `Asthma or other lung/heart condition`, `Pregnancy`, `Work outdoors`) with explicit checkmark + border states.           |
+| **Personalised Action Cards**   | Separate cards for Morning, School/Work, Evening, Indoor Air Hacks, Greener Alternatives, Community Actions, and Your Impact, each with explicit `Impact:` callouts and Copy/Print controls.                     |
+| **Themes & Multilingual**       | Light, Dark, and High-Contrast themes across EN / HI / PA languages, responsive down to 320px.                                                                                                                   |
+
+---
+
 ## Cloud Run Deployment
 
 ```bash
@@ -147,7 +162,10 @@ Accepts `{ pm25?, usAqi?, alternatives, commuteKmPerDay, householdSize }` and co
 gcloud auth login
 gcloud config set project YOUR_GCP_PROJECT_ID
 
-# 2. Build and deploy directly from source using the Dockerfile
+# 2. Store GEMINI_API_KEY securely in Secret Manager
+printf "%s" "YOUR_GEMINI_API_KEY" | gcloud secrets create gemini-api-key --data-file=- --replication-policy="automatic"
+
+# 3. Build and deploy directly from source using the Dockerfile
 gcloud run deploy smogwise \
   --source . \
   --region asia-south1 \

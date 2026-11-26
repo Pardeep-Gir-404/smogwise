@@ -12,9 +12,13 @@ import {
   renderChatLog,
   renderImpactResults,
   renderPlanOutput,
+  renderSkeletonLoader,
 } from './renderers.js';
 import { isSpeechSupported, speakPlan, stopSpeech, togglePauseSpeech } from './speech.js';
 import { applyTheme, resolveInitialTheme } from './theme.js';
+
+const UNHEALTHY_AQI_THRESHOLD = 151;
+const SAMPLE_AIR_READING = { pm25: 165, usAqi: 215 };
 
 const state = {
   location: null,
@@ -24,13 +28,7 @@ const state = {
   debounceTimer: null,
 };
 
-function computeLocalAirFromManual({ pm25, usAqi }) {
-  const hasPm25 = Number.isFinite(pm25);
-  const safePm25 = hasPm25 ? pm25 : Math.round(usAqi * 0.75 * 10) / 10;
-  const safeAqi = Number.isFinite(usAqi)
-    ? Math.round(usAqi)
-    : Math.min(500, Math.round(safePm25 * 1.35));
-
+function getManualCategory(usAqi) {
   const bands = [
     { key: 'good', max: 50, label: 'Good', icon: 'leaf', meaning: 'Air quality is satisfactory.' },
     {
@@ -69,15 +67,22 @@ function computeLocalAirFromManual({ pm25, usAqi }) {
       meaning: 'Emergency air conditions: stay indoors and monitor symptoms.',
     },
   ];
-  const category = bands.find((b) => safeAqi <= b.max) || bands[bands.length - 1];
+  return bands.find((band) => usAqi <= band.max) || bands[bands.length - 1];
+}
+
+function computeLocalAirFromManual({ pm25, usAqi }, cityName) {
+  const safePm25 = Number.isFinite(pm25) ? pm25 : Math.round(usAqi * 0.75 * 10) / 10;
+  const safeAqi = Number.isFinite(usAqi)
+    ? Math.round(usAqi)
+    : Math.min(500, Math.round(safePm25 * 1.35));
 
   return {
-    location: { name: state.location?.name || 'Manual Location' },
+    location: { name: cityName || state.location?.name || 'Manual Location' },
     air: {
       pm25: Math.round(safePm25 * 10) / 10,
       pm10: null,
       usAqi: safeAqi,
-      category,
+      category: getManualCategory(safeAqi),
       cigarettesPerDay: Math.round((safePm25 / 22) * 100) / 100,
       whoAnnualMultiple: Math.round((safePm25 / 5) * 10) / 10,
       source: 'manual',
@@ -115,13 +120,24 @@ function showAlert(message) {
   banner.classList.remove('hidden');
 }
 
+function updateMedicalUrgencyBanner() {
+  const banner = document.getElementById('medical-urgent-alert');
+  if (!banner) {
+    return;
+  }
+  const hasHighAqi = (state.air?.usAqi || 0) >= UNHEALTHY_AQI_THRESHOLD;
+  const hasCondition = document.getElementById('vuln-conditions')?.checked;
+  const hasPregnancy = document.getElementById('vuln-pregnancy')?.checked;
+  banner.classList.toggle('hidden', !(hasHighAqi || hasCondition || hasPregnancy));
+}
+
 async function runImpactCalculation() {
   const air = state.air || { pm25: 145, usAqi: 197 };
   const alternatives = Array.from(
     document.querySelectorAll('input[name="alternative"]:checked')
   ).map((box) => box.value);
-
   const profile = getProfileFromForm();
+
   const result = await calculateImpactApi({
     pm25: air.pm25,
     usAqi: air.usAqi,
@@ -129,27 +145,47 @@ async function runImpactCalculation() {
     commuteKmPerDay: profile.commuteKmPerDay,
     householdSize: profile.householdSize,
   });
-
   renderImpactResults(document.getElementById('impact-results'), result);
 }
 
 async function selectAirLocation(params) {
   showAlert('');
   const airContainer = document.getElementById('air-status');
-  airContainer.textContent = 'Checking air quality...';
+  renderSkeletonLoader(airContainer, 'Checking live air quality');
 
   try {
     const data = await fetchAirApi(params);
     state.location = data.location;
     state.air = data.air;
     renderAirCard(airContainer, data);
+    updateMedicalUrgencyBanner();
     await runImpactCalculation();
   } catch (err) {
     showAlert(`${err.message} You can enter PM2.5 or AQI manually below.`);
     const manualPanel = document.getElementById('manual-aqi-panel');
-    const toggleBtn = document.getElementById('toggle-manual-btn');
     manualPanel.classList.remove('hidden');
-    toggleBtn.setAttribute('aria-expanded', 'true');
+    document.getElementById('toggle-manual-btn').setAttribute('aria-expanded', 'true');
+  }
+}
+
+async function applySampleHousehold() {
+  document.getElementById('city-search-input').value = 'Delhi';
+  document.getElementById('household-size').value = '4';
+  document.getElementById('commute-km').value = '16';
+  document.getElementById('vuln-children').checked = true;
+  document.getElementById('vuln-conditions').checked = true;
+  document.getElementById('commute-mode').value = 'car_petrol_diesel';
+  document.getElementById('budget-level').value = 'low';
+  document.getElementById('profile-notes').value = 'School starts 7:30 AM';
+
+  try {
+    await selectAirLocation({ city: 'Delhi' });
+  } catch {
+    const fallback = computeLocalAirFromManual(SAMPLE_AIR_READING, 'Delhi');
+    state.location = fallback.location;
+    state.air = fallback.air;
+    renderAirCard(document.getElementById('air-status'), fallback);
+    updateMedicalUrgencyBanner();
   }
 }
 
@@ -171,65 +207,20 @@ function renderCitySuggestions(suggestions) {
       text: item.label,
       onClick: () => {
         input.value = item.name;
-        list.classList.add('hidden');
-        input.setAttribute('aria-expanded', 'false');
-        selectAirLocation({
-          lat: item.latitude,
-          lon: item.longitude,
-          name: item.name,
-        });
+        renderCitySuggestions([]);
+        selectAirLocation({ lat: item.latitude, lon: item.longitude, name: item.name });
       },
     });
     list.appendChild(el('li', { role: 'option' }, [btn]));
   }
-
   list.classList.remove('hidden');
   input.setAttribute('aria-expanded', 'true');
 }
 
-function bindCitySearch() {
-  const input = document.getElementById('city-search-input');
-  const form = document.getElementById('city-search-form');
-
-  input.addEventListener('input', () => {
-    clearTimeout(state.debounceTimer);
-    const query = input.value.trim();
-    if (query.length < 2) {
-      renderCitySuggestions([]);
-      return;
-    }
-    state.debounceTimer = setTimeout(async () => {
-      try {
-        const results = await searchCitiesApi(query);
-        renderCitySuggestions(results);
-      } catch {
-        renderCitySuggestions([]);
-      }
-    }, 300);
-  });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const city = input.value.trim();
-    if (city.length < 2) {
-      showAlert('Please enter at least 2 characters for a city name.');
-      return;
-    }
-    renderCitySuggestions([]);
-    await selectAirLocation({ city });
-  });
-
-  for (const chip of document.querySelectorAll('.btn-chip[data-city]')) {
-    chip.addEventListener('click', () => {
-      const city = chip.dataset.city;
-      input.value = city;
-      renderCitySuggestions([]);
-      selectAirLocation({ city });
-    });
-  }
-
+function bindManualAqiPanel() {
   const toggleBtn = document.getElementById('toggle-manual-btn');
   const manualPanel = document.getElementById('manual-aqi-panel');
+
   toggleBtn.addEventListener('click', () => {
     const isHidden = manualPanel.classList.toggle('hidden');
     toggleBtn.setAttribute('aria-expanded', String(!isHidden));
@@ -251,37 +242,74 @@ function bindCitySearch() {
     state.location = manual.location;
     state.air = manual.air;
     renderAirCard(document.getElementById('air-status'), manual);
+    updateMedicalUrgencyBanner();
     await runImpactCalculation();
   });
+}
+
+function bindCitySearch() {
+  const input = document.getElementById('city-search-input');
+  input.addEventListener('input', () => {
+    clearTimeout(state.debounceTimer);
+    const query = input.value.trim();
+    if (query.length < 2) {
+      renderCitySuggestions([]);
+      return;
+    }
+    state.debounceTimer = setTimeout(async () => {
+      try {
+        renderCitySuggestions(await searchCitiesApi(query));
+      } catch {
+        renderCitySuggestions([]);
+      }
+    }, 300);
+  });
+
+  document.getElementById('city-search-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const city = input.value.trim();
+    if (city.length < 2) {
+      showAlert('Please enter at least 2 characters for a city name.');
+      return;
+    }
+    renderCitySuggestions([]);
+    await selectAirLocation({ city });
+  });
+
+  for (const chip of document.querySelectorAll('.btn-chip[data-city]')) {
+    chip.addEventListener('click', () => {
+      input.value = chip.dataset.city;
+      renderCitySuggestions([]);
+      selectAirLocation({ city: chip.dataset.city });
+    });
+  }
+
+  document.getElementById('sample-household-btn')?.addEventListener('click', applySampleHousehold);
+  bindManualAqiPanel();
 }
 
 function bindPlanGeneration() {
   const form = document.getElementById('profile-form');
   const generateBtn = document.getElementById('generate-plan-btn');
   const planOutput = document.getElementById('plan-output');
-  const sourceBadge = document.getElementById('plan-source-badge');
-  const playBtn = document.getElementById('tts-play-btn');
-  const printBtn = document.getElementById('print-plan-btn');
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     showAlert('');
-
-    const location = state.location || { name: 'Delhi', country: 'India' };
-    const air = state.air || { pm25: 145, usAqi: 197 };
-    const profile = getProfileFromForm();
-
     generateBtn.disabled = true;
     planOutput.setAttribute('aria-busy', 'true');
-    planOutput.textContent = t('generatingPlan', 'Generating personalised Smogwise plan...');
+    renderSkeletonLoader(
+      planOutput,
+      t('generatingPlan', 'Generating personalised Smogwise plan...')
+    );
     state.planText = '';
 
     try {
       await streamPlanApi(
         {
-          location,
-          air,
-          profile,
+          location: state.location || { name: 'Delhi', country: 'India' },
+          air: state.air || { pm25: 145, usAqi: 197 },
+          profile: getProfileFromForm(),
           language: getCurrentLanguage(),
         },
         {
@@ -290,10 +318,13 @@ function bindPlanGeneration() {
             renderPlanOutput(planOutput, state.planText);
           },
           onDone(meta) {
-            sourceBadge.classList.remove('hidden');
-            sourceBadge.textContent = meta.source === 'gemini' ? 'Gemini AI' : 'Offline rules';
-            playBtn.disabled = !isSpeechSupported() || !state.planText;
-            printBtn.disabled = !state.planText;
+            const badge = document.getElementById('plan-source-badge');
+            badge.classList.remove('hidden');
+            badge.textContent = meta.source === 'gemini' ? 'Gemini AI' : 'Offline rules';
+            document.getElementById('tts-play-btn').disabled =
+              !isSpeechSupported() || !state.planText;
+            document.getElementById('copy-plan-btn').disabled = !state.planText;
+            document.getElementById('print-plan-btn').disabled = !state.planText;
           },
         }
       );
@@ -306,11 +337,11 @@ function bindPlanGeneration() {
   });
 }
 
-function bindSpeechAndPrint() {
+function bindPlanActions() {
   const playBtn = document.getElementById('tts-play-btn');
   const pauseBtn = document.getElementById('tts-pause-btn');
   const stopBtn = document.getElementById('tts-stop-btn');
-  const printBtn = document.getElementById('print-plan-btn');
+  const copyBtn = document.getElementById('copy-plan-btn');
 
   const resetAudioButtons = () => {
     pauseBtn.classList.add('hidden');
@@ -326,48 +357,50 @@ function bindSpeechAndPrint() {
     stopBtn.classList.remove('hidden');
     speakPlan(state.planText, getCurrentLanguage(), resetAudioButtons);
   });
-
   pauseBtn.addEventListener('click', () => {
     const status = togglePauseSpeech();
     pauseBtn.textContent =
       status === 'paused' ? t('speakResumeBtn', 'Resume') : t('speakPauseBtn', 'Pause');
   });
-
   stopBtn.addEventListener('click', () => {
     stopSpeech();
     resetAudioButtons();
   });
-
-  printBtn.addEventListener('click', () => {
-    window.print();
+  copyBtn.addEventListener('click', async () => {
+    if (!state.planText || !navigator.clipboard?.writeText) {
+      return;
+    }
+    await navigator.clipboard.writeText(state.planText);
+    copyBtn.textContent = t('copiedBtn', 'Copied!');
+    setTimeout(() => {
+      copyBtn.textContent = t('copyBtn', 'Copy Checklist');
+    }, 1500);
   });
+  document.getElementById('print-plan-btn').addEventListener('click', () => window.print());
 }
 
 function bindChat() {
-  const chatForm = document.getElementById('chat-form');
   const chatInput = document.getElementById('chat-input');
   const chatLog = document.getElementById('chat-log');
-  const chatSendBtn = document.getElementById('chat-send-btn');
-  const clearBtn = document.getElementById('chat-clear-btn');
+  const sendBtn = document.getElementById('chat-send-btn');
 
-  clearBtn.addEventListener('click', () => {
+  document.getElementById('chat-clear-btn').addEventListener('click', () => {
     state.chatHistory = [];
     renderChatLog(chatLog, state.chatHistory);
   });
 
-  chatForm.addEventListener('submit', async (event) => {
+  document.getElementById('chat-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const message = chatInput.value.trim();
     if (!message) {
       return;
     }
-
     showAlert('');
     const priorHistory = state.chatHistory.slice(-12);
     state.chatHistory.push({ role: 'user', content: message });
     renderChatLog(chatLog, state.chatHistory);
     chatInput.value = '';
-    chatSendBtn.disabled = true;
+    sendBtn.disabled = true;
 
     try {
       const response = await sendChatApi({
@@ -385,29 +418,28 @@ function bindChat() {
     } catch (err) {
       showAlert(err.message);
     } finally {
-      chatSendBtn.disabled = false;
+      sendBtn.disabled = false;
     }
   });
 }
 
 function bindControlsAndImpact() {
   const themeSelect = document.getElementById('theme-select');
-  const initialTheme = resolveInitialTheme();
-  themeSelect.value = applyTheme(initialTheme);
-  themeSelect.addEventListener('change', () => {
-    applyTheme(themeSelect.value);
-  });
+  themeSelect.value = applyTheme(resolveInitialTheme());
+  themeSelect.addEventListener('change', () => applyTheme(themeSelect.value));
 
   const langSelect = document.getElementById('language-select');
-  const initialLang = resolveInitialLanguage();
-  langSelect.value = initialLang;
-  loadLanguage(initialLang).catch(() => {});
+  langSelect.value = resolveInitialLanguage();
+  loadLanguage(langSelect.value).catch(() => {});
   langSelect.addEventListener('change', () => {
     loadLanguage(langSelect.value).catch((err) => showAlert(err.message));
   });
 
-  const impactForm = document.getElementById('impact-form');
-  impactForm.addEventListener('submit', async (event) => {
+  for (const id of ['vuln-conditions', 'vuln-pregnancy']) {
+    document.getElementById(id)?.addEventListener('change', updateMedicalUrgencyBanner);
+  }
+
+  document.getElementById('impact-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     try {
       await runImpactCalculation();
@@ -421,8 +453,9 @@ function init() {
   bindControlsAndImpact();
   bindCitySearch();
   bindPlanGeneration();
-  bindSpeechAndPrint();
+  bindPlanActions();
   bindChat();
+  updateMedicalUrgencyBanner();
   runImpactCalculation().catch(() => {});
 }
 

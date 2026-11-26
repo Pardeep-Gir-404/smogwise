@@ -8,6 +8,51 @@ async function requestJson(url, options = {}) {
   return data;
 }
 
+function handleSseFrame(frame, callbacks) {
+  const lines = frame.split('\n');
+  const eventLine = lines.find((line) => line.startsWith('event:'));
+  const dataLine = lines.find((line) => line.startsWith('data:'));
+  if (!dataLine) {
+    return null;
+  }
+  const eventName = eventLine ? eventLine.slice(6).trim() : 'message';
+  const parsed = JSON.parse(dataLine.slice(5).trim());
+
+  if (eventName === 'chunk' && parsed.text) {
+    callbacks.onChunk?.(parsed.text);
+  } else if (eventName === 'done') {
+    callbacks.onDone?.(parsed);
+    return parsed;
+  } else if (eventName === 'error') {
+    throw new Error(parsed.message || 'Streaming error occurred.');
+  }
+  return null;
+}
+
+async function consumeSseBody(body, callbacks) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let finalMeta = {};
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) {
+      break;
+    }
+    buffer += decoder.decode(value, { stream: true });
+    const frames = buffer.split('\n\n');
+    buffer = frames.pop() || '';
+    for (const frame of frames) {
+      const doneMeta = handleSseFrame(frame, callbacks);
+      if (doneMeta) {
+        finalMeta = doneMeta;
+      }
+    }
+  }
+  return finalMeta;
+}
+
 /**
  * Searches matching cities via `/api/air/search`.
  *
@@ -46,13 +91,10 @@ export async function fetchAirApi(params) {
  * @param {object} callbacks `{ onChunk, onDone }`.
  * @returns {Promise<object>} Final completion metadata.
  */
-export async function streamPlanApi(payload, { onChunk, onDone }) {
+export async function streamPlanApi(payload, callbacks = {}) {
   const response = await fetch('/api/plan', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'text/event-stream',
-    },
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
     body: JSON.stringify({ ...payload, stream: true }),
   });
 
@@ -64,46 +106,11 @@ export async function streamPlanApi(payload, { onChunk, onDone }) {
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/event-stream') || !response.body) {
     const data = await response.json();
-    onChunk?.(data.planText || '');
-    onDone?.(data);
+    callbacks.onChunk?.(data.planText || '');
+    callbacks.onDone?.(data);
     return data;
   }
-
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let finalMeta = {};
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
-    }
-    buffer += decoder.decode(value, { stream: true });
-    const frames = buffer.split('\n\n');
-    buffer = frames.pop() || '';
-
-    for (const frame of frames) {
-      const eventLine = frame.split('\n').find((line) => line.startsWith('event:'));
-      const dataLine = frame.split('\n').find((line) => line.startsWith('data:'));
-      if (!dataLine) {
-        continue;
-      }
-      const eventName = eventLine ? eventLine.slice(6).trim() : 'message';
-      const parsed = JSON.parse(dataLine.slice(5).trim());
-
-      if (eventName === 'chunk' && parsed.text) {
-        onChunk?.(parsed.text);
-      } else if (eventName === 'done') {
-        finalMeta = parsed;
-        onDone?.(parsed);
-      } else if (eventName === 'error') {
-        throw new Error(parsed.message || 'Streaming error occurred.');
-      }
-    }
-  }
-
-  return finalMeta;
+  return consumeSseBody(response.body, callbacks);
 }
 
 /**

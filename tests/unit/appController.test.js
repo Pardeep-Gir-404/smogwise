@@ -26,6 +26,11 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
 
     dom.window.matchMedia = jest.fn().mockReturnValue({ matches: false });
     dom.window.print = jest.fn();
+    Object.defineProperty(dom.window.navigator, 'clipboard', {
+      value: { writeText: jest.fn().mockResolvedValue(undefined) },
+      configurable: true,
+    });
+    globalThis.navigator = dom.window.navigator;
     dom.window.SpeechSynthesisUtterance = function Utterance(text) {
       this.text = text;
     };
@@ -128,6 +133,14 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
     langSelect.dispatchEvent(new dom.window.Event('change'));
     await new Promise((r) => setTimeout(r, 20));
 
+    // Sample household button
+    document.getElementById('sample-household-btn').click();
+    await new Promise((r) => setTimeout(r, 40));
+    expect(document.getElementById('vuln-children').checked).toBe(true);
+    expect(document.getElementById('medical-urgent-alert').classList.contains('hidden')).toBe(
+      false
+    );
+
     // Quick city chip click
     document.querySelector('.btn-chip[data-city="Delhi"]').click();
     await new Promise((r) => setTimeout(r, 40));
@@ -152,10 +165,13 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
     expect(document.getElementById('plan-output').textContent).toContain('Stay indoors');
     expect(document.getElementById('plan-source-badge').textContent).toBe('Offline rules');
 
-    // Speech & print controls
+    // Speech, copy & print controls
     document.getElementById('tts-play-btn').click();
     document.getElementById('tts-pause-btn').click();
     document.getElementById('tts-stop-btn').click();
+    document.getElementById('copy-plan-btn').click();
+    await new Promise((r) => setTimeout(r, 15));
+    expect(dom.window.navigator.clipboard.writeText).toHaveBeenCalled();
     document.getElementById('print-plan-btn').click();
     expect(dom.window.print).toHaveBeenCalled();
 

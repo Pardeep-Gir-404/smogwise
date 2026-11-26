@@ -72,12 +72,20 @@ describe('Frontend ES modules (JSDOM)', () => {
     );
   });
 
-  test('renderers.js renders AQI card, plan checklist with Impact callouts, chat, and impact results', async () => {
+  test('renderers.js renders AQI hero card, skeleton loader, plan cards, chat, and impact results', async () => {
     setupDomGlobals();
-    const { renderAirCard, renderChatLog, renderImpactResults, renderPlanOutput } =
-      await import('../../public/js/renderers.js');
+    const {
+      renderAirCard,
+      renderChatLog,
+      renderImpactResults,
+      renderPlanOutput,
+      renderSkeletonLoader,
+    } = await import('../../public/js/renderers.js');
 
     const airContainer = document.getElementById('air-status');
+    renderSkeletonLoader(airContainer, 'Loading air');
+    expect(airContainer.querySelector('.skeleton-stack')).not.toBeNull();
+
     renderAirCard(airContainer, {
       location: { name: 'Delhi', country: 'India' },
       air: {
@@ -97,13 +105,15 @@ describe('Frontend ES modules (JSDOM)', () => {
       },
     });
     expect(airContainer.textContent).toContain('Delhi, India');
-    expect(airContainer.textContent).toContain('Very Unhealthy (230)');
+    expect(airContainer.querySelector('.aqi-hero-number').textContent).toBe('230');
+    expect(airContainer.querySelector('progress.aqi-gauge-bar').getAttribute('value')).toBe('230');
 
     const planContainer = document.getElementById('plan-output');
     renderPlanOutput(
       planContainer,
-      '# Title\n## 1. Routine\n- Wet mop floors\n  Impact: Cuts dust 30%.\nSummary line.'
+      '# Title\n## Morning Routine\n- Wet mop floors\n  Impact: Cuts dust 30%.\nSummary line.'
     );
+    expect(planContainer.querySelectorAll('.plan-section-card')).toHaveLength(1);
     expect(planContainer.querySelectorAll('.plan-item')).toHaveLength(1);
     expect(planContainer.querySelector('.impact-callout').textContent).toContain('Impact:');
 

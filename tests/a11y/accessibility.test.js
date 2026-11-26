@@ -46,8 +46,9 @@ describe('WCAG 2.1 AA Accessibility (jest-axe)', () => {
 
     renderPlanOutput(
       document.getElementById('plan-output'),
-      '## 1. Routine\n- Keep children indoors before 10 AM\n  Impact: Cuts morning exposure ~40%.'
+      '## Morning Routine\n- Keep children indoors before 10 AM\n  Impact: Cuts morning exposure ~40%.'
     );
+    document.getElementById('medical-urgent-alert').classList.remove('hidden');
 
     renderChatLog(document.getElementById('chat-log'), [
       { role: 'user', content: 'Are cloth masks useful?' },
