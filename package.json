@@ -1,0 +1,49 @@
+{
+  "name": "smogwise",
+  "version": "1.0.0",
+  "description": "Smogwise - GenAI-powered Urban Air Quality Assistant for severe winter smog and urban air pollution.",
+  "main": "src/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "eslint src public/js tests",
+    "lint:fix": "eslint --fix src public/js tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+  },
+  "keywords": [
+    "air-quality",
+    "aqi",
+    "pm25",
+    "winter-smog",
+    "gemini",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "eslint": "^9.20.0",
+    "eslint-config-prettier": "^10.0.1",
+    "globals": "^15.14.0",
+    "jest": "^29.7.0",
+    "jest-axe": "^9.0.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.0",
+    "supertest": "^7.0.0"
+  }
+}

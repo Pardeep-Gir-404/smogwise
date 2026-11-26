@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Smogwise: GenAI-powered Urban Air Quality Assistant helping families and communities navigate severe winter smog."
+    />
+    <title>Smogwise — Be smogwise: breathe smarter, every day.</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="18" cy="18" r="16" fill="currentColor" opacity="0.14" />
+            <path
+              d="M9 21c2.5-5 6.5-8 12-8 2.8 0 5.1.8 6 1.5-2.2 4.5-6.2 7.5-11.5 7.5-1.9 0-3.7-.3-5.2-1z"
+              fill="currentColor"
+            />
+            <path
+              d="M8 25c3 0 4.5-1.5 7.5-1.5S20 25 23 25s4.5-1.5 5-1.5"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <div>
+            <h1 class="brand-title" data-i18n="appTitle">Smogwise</h1>
+            <p class="brand-tagline" data-i18n="tagline">
+              Be smogwise: breathe smarter, every day.
+            </p>
+          </div>
+        </div>
+
+        <nav class="header-controls" aria-label="Display settings">
+          <div class="control-group">
+            <label for="language-select" data-i18n="languageLabel">Language</label>
+            <select id="language-select" name="language">
+              <option value="en">English (EN)</option>
+              <option value="hi">हिन्दी (HI)</option>
+              <option value="pa">ਪੰਜਾਬੀ (PA)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="theme-select" data-i18n="themeLabel">Theme</label>
+            <select id="theme-select" name="theme">
+              <option value="light" data-i18n="themeLight">Light</option>
+              <option value="dark" data-i18n="themeDark">Dark</option>
+              <option value="high-contrast" data-i18n="themeContrast">High Contrast</option>
+            </select>
+          </div>
+        </nav>
+      </div>
+
+      <div class="container hero-bar">
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Real-time winter smog intelligence, low-cost indoor air hacks, and personalised
+          emission-saving routines for your household.
+        </p>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-grid" tabindex="-1">
+      <div id="global-alert" class="alert-banner hidden" role="alert" aria-live="assertive"></div>
+
+      <!-- SECTION 1: CITY SEARCH & LIVE AQI -->
+      <section class="card" aria-labelledby="air-heading">
+        <h2 id="air-heading" data-i18n="airSectionTitle">1. Check Your Local Air Quality</h2>
+
+        <form id="city-search-form" class="search-form" novalidate>
+          <div class="field search-field">
+            <label for="city-search-input" data-i18n="citySearchLabel">Search city or town</label>
+            <div class="search-row">
+              <input
+                id="city-search-input"
+                type="search"
+                role="combobox"
+                aria-autocomplete="list"
+                autocomplete="off"
+                maxlength="80"
+                placeholder="Type city (e.g., Delhi, Lahore, Patna)..."
+                data-i18n-placeholder="citySearchPlaceholder"
+                aria-controls="city-suggestions"
+                aria-expanded="false"
+              />
+              <button type="submit" class="btn btn-primary" data-i18n="searchButton">
+                Check Air
+              </button>
+            </div>
+            <ul
+              id="city-suggestions"
+              class="suggestions-list hidden"
+              role="listbox"
+              aria-label="City suggestions"
+            ></ul>
+          </div>
+        </form>
+
+        <div class="quick-cities" aria-label="Quick city shortcuts">
+          <span class="muted-label" data-i18n="quickCitiesLabel">Quick examples:</span>
+          <button type="button" class="btn btn-chip" data-city="Delhi">Delhi</button>
+          <button type="button" class="btn btn-chip" data-city="Lahore">Lahore</button>
+          <button type="button" class="btn btn-chip" data-city="Lucknow">Lucknow</button>
+          <button type="button" class="btn btn-chip" data-city="Patna">Patna</button>
+          <button
+            type="button"
+            id="toggle-manual-btn"
+            class="btn btn-link"
+            aria-expanded="false"
+            aria-controls="manual-aqi-panel"
+            data-i18n="toggleManualAqi"
+          >
+            Enter AQI / PM2.5 manually
+          </button>
+        </div>
+
+        <form id="manual-aqi-panel" class="manual-panel hidden" novalidate>
+          <div class="manual-grid">
+            <div class="field">
+              <label for="manual-pm25-input" data-i18n="manualPm25Label"
+                >Manual PM2.5 (ug/m3)</label
+              >
+              <input
+                id="manual-pm25-input"
+                type="number"
+                min="0"
+                max="1000"
+                step="0.1"
+                value="145"
+              />
+            </div>
+            <div class="field">
+              <label for="manual-aqi-input" data-i18n="manualAqiLabel"
+                >Or Manual US AQI (0-500)</label
+              >
+              <input
+                id="manual-aqi-input"
+                type="number"
+                min="0"
+                max="500"
+                step="1"
+                placeholder="e.g. 197"
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary" data-i18n="applyManualBtn">
+            Use Manual Reading
+          </button>
+        </form>
+
+        <div id="air-status" class="air-card-container" aria-live="polite">
+          <p class="placeholder-text" data-i18n="aqiPlaceholder">
+            Search a city or enter a manual reading to view live PM2.5, AQI category, and health
+            equivalence.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: HOUSEHOLD PROFILE -->
+      <section class="card" aria-labelledby="profile-heading">
+        <h2 id="profile-heading" data-i18n="profileSectionTitle">
+          2. Household Profile &amp; Lifestyle
+        </h2>
+
+        <form id="profile-form" class="profile-form" novalidate>
+          <div class="two-col">
+            <div class="field">
+              <label for="household-size" data-i18n="householdSizeLabel">Household size</label>
+              <input
+                id="household-size"
+                name="householdSize"
+                type="number"
+                min="1"
+                max="20"
+                value="4"
+              />
+            </div>
+            <div class="field">
+              <label for="commute-km" data-i18n="commuteKmLabel">Daily commute (km)</label>
+              <input
+                id="commute-km"
+                name="commuteKmPerDay"
+                type="number"
+                min="0"
+                max="200"
+                value="14"
+              />
+            </div>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="vulnerableLegend">
+              Household vulnerabilities (select all that apply)
+            </legend>
+            <div class="checkbox-grid">
+              <label class="check-item">
+                <input type="checkbox" id="vuln-children" name="hasChildren" />
+                <span data-i18n="vulnChildren">Children</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="vuln-elderly" name="hasElderly" />
+                <span data-i18n="vulnElderly">Elderly adults (60+)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="vuln-conditions" name="hasRespiratoryOrHeartCondition" />
+                <span data-i18n="vulnConditions">Asthma, heart, or lung condition</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="vuln-pregnancy" name="hasPregnancy" />
+                <span data-i18n="vulnPregnancy">Pregnancy</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="vuln-outdoor" name="hasOutdoorWorkers" />
+                <span data-i18n="vulnOutdoor">Outdoor workers</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="commute-mode" data-i18n="commuteModeLabel">Primary commute mode</label>
+              <select id="commute-mode" name="commuteMode">
+                <option value="car_petrol_diesel" data-i18n="commuteCar">
+                  Petrol / Diesel Car
+                </option>
+                <option value="two_wheeler" data-i18n="commuteTwoWheeler">
+                  Two-wheeler / Scooter
+                </option>
+                <option value="public_transit" selected data-i18n="commuteTransit">
+                  Metro / Public Bus
+                </option>
+                <option value="walk_cycle" data-i18n="commuteWalkCycle">Walk / Bicycle</option>
+                <option value="wfh" data-i18n="commuteWfh">Work from Home</option>
+                <option value="ev" data-i18n="commuteEv">Electric Vehicle</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cooking-fuel" data-i18n="cookingFuelLabel">Primary cooking fuel</label>
+              <select id="cooking-fuel" name="cookingFuel">
+                <option value="lpg" selected data-i18n="fuelLpg">LPG Cylinder</option>
+                <option value="induction_electric" data-i18n="fuelInduction">
+                  Electric / Induction
+                </option>
+                <option value="biomass_wood_cowdung" data-i18n="fuelBiomass">
+                  Wood / Cow dung / Coal
+                </option>
+                <option value="png" data-i18n="fuelPng">Piped Natural Gas (PNG)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="home-type" data-i18n="homeTypeLabel">Home type</label>
+              <select id="home-type" name="homeType">
+                <option value="apartment" selected data-i18n="homeApartment">
+                  Apartment / Flat
+                </option>
+                <option value="independent_house" data-i18n="homeIndependent">
+                  Independent House
+                </option>
+                <option value="semi_open_home" data-i18n="homeSemiOpen">
+                  Semi-open / High-draft Home
+                </option>
+                <option value="sealed_ac_home" data-i18n="homeSealedAc">Sealed AC Home</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="budget-level" data-i18n="budgetLevelLabel"
+                >Budget level for upgrades</label
+              >
+              <select id="budget-level" name="budgetLevel">
+                <option value="low" selected data-i18n="budgetLow">
+                  Low (prioritise free &amp; zero-cost hacks)
+                </option>
+                <option value="medium" data-i18n="budgetMedium">
+                  Medium (low-cost filters &amp; upgrades)
+                </option>
+                <option value="high" data-i18n="budgetHigh">High (HEPA / clean appliances)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check-item standalone-check">
+            <input type="checkbox" id="has-purifier" name="hasPurifier" />
+            <span data-i18n="purifierCheck">We already own a HEPA air purifier</span>
+          </label>
+
+          <div class="field">
+            <label for="profile-notes" data-i18n="notesLabel">
+              Optional household context (e.g., school hours, floor level)
+            </label>
+            <textarea
+              id="profile-notes"
+              name="notes"
+              rows="2"
+              maxlength="240"
+              placeholder="Optional: school start at 7:30 AM, 3rd floor near main road..."
+              data-i18n-placeholder="notesPlaceholder"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            id="generate-plan-btn"
+            class="btn btn-primary btn-large"
+            data-i18n="generatePlanBtn"
+          >
+            Generate Personalised Plan
+          </button>
+        </form>
+      </section>
+
+      <!-- SECTION 3: AI PERSONALISED PLAN & PRINTABLE CHECKLIST -->
+      <section class="card card-wide" aria-labelledby="plan-heading">
+        <div class="section-header-row">
+          <h2 id="plan-heading" data-i18n="planSectionTitle">
+            3. Your Personalised Smogwise Action Plan
+          </h2>
+
+          <div class="plan-toolbar no-print">
+            <span id="plan-source-badge" class="badge hidden"></span>
+            <button
+              type="button"
+              id="tts-play-btn"
+              class="btn btn-secondary"
+              disabled
+              data-i18n="speakPlayBtn"
+            >
+              Read Plan Aloud
+            </button>
+            <button
+              type="button"
+              id="tts-pause-btn"
+              class="btn btn-secondary hidden"
+              data-i18n="speakPauseBtn"
+            >
+              Pause
+            </button>
+            <button
+              type="button"
+              id="tts-stop-btn"
+              class="btn btn-secondary hidden"
+              data-i18n="speakStopBtn"
+            >
+              Stop Audio
+            </button>
+            <button
+              type="button"
+              id="print-plan-btn"
+              class="btn btn-secondary"
+              disabled
+              data-i18n="printBtn"
+            >
+              Print Checklist
+            </button>
+          </div>
+        </div>
+
+        <div id="plan-output" class="plan-output" aria-live="polite" aria-busy="false">
+          <p class="placeholder-text" data-i18n="planPlaceholder">
+            Complete step 1 and click "Generate Personalised Plan" to receive a tailored
+            morning/work/evening routine, low-cost indoor hacks, sustainable alternatives, and
+            explicit Impact notes.
+          </p>
+        </div>
+
+        <div class="medical-banner" role="note" aria-labelledby="medical-title">
+          <h3 id="medical-title" data-i18n="medicalBannerTitle">
+            When to See a Doctor Immediately
+          </h3>
+          <p data-i18n="medicalBannerBody">
+            Smogwise offers educational guidance, not medical care. Seek urgent medical attention
+            for shortness of breath at rest, chest pain or tightness, bluish lips or nails,
+            persistent wheezing, confusion/dizziness, or if an asthma rescue inhaler does not
+            relieve symptoms.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: FOLLOW-UP CHAT -->
+      <section class="card no-print" aria-labelledby="chat-heading">
+        <div class="section-header-row">
+          <h2 id="chat-heading" data-i18n="chatSectionTitle">4. Ask Follow-up Questions</h2>
+          <button type="button" id="chat-clear-btn" class="btn btn-link" data-i18n="chatClearBtn">
+            Clear Chat
+          </button>
+        </div>
+
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <p class="placeholder-text" data-i18n="chatPlaceholderText">
+            Ask about masks for kids, DIY box-fan filters, school commutes, or biomass smoke.
+          </p>
+        </div>
+
+        <form id="chat-form" class="chat-form" novalidate>
+          <div class="field">
+            <label for="chat-input" data-i18n="chatInputLabel">Your follow-up question</label>
+            <div class="search-row">
+              <input
+                id="chat-input"
+                type="text"
+                maxlength="500"
+                placeholder="e.g., How can I seal gaps in a rented flat on zero budget?"
+                data-i18n-placeholder="chatInputPlaceholder"
+              />
+              <button
+                type="submit"
+                id="chat-send-btn"
+                class="btn btn-primary"
+                data-i18n="chatSendBtn"
+              >
+                Ask Smogwise
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION 5: IMPACT CALCULATOR -->
+      <section class="card" aria-labelledby="impact-heading">
+        <h2 id="impact-heading" data-i18n="impactSectionTitle">
+          5. Impact &amp; Sustainable Alternatives Calculator
+        </h2>
+        <p class="muted-intro" data-i18n="impactIntro">
+          Explore how current PM2.5 compares to cigarettes and WHO guidelines, and estimate CO2
+          saved from sustainable winter choices.
+        </p>
+
+        <form id="impact-form" class="impact-form" novalidate>
+          <fieldset class="fieldset">
+            <legend data-i18n="impactAltsLegend">Choose sustainable household alternatives</legend>
+            <div class="checkbox-stack">
+              <label class="check-item">
+                <input type="checkbox" name="alternative" value="carpool_or_metro" checked />
+                <span data-i18n="altCarpool">
+                  Shift solo car/bike commute to metro, bus, or 3-person carpool
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="alternative" value="clean_cooking_shift" />
+                <span data-i18n="altCooking">
+                  Switch solid biomass cooking (wood/dung) to LPG or induction
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="alternative" value="clean_heating_shift" />
+                <span data-i18n="altHeating">
+                  Replace coal/wood braziers with electric oil radiator &amp; draft sealing
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="alternative" value="no_waste_burning" checked />
+                <span data-i18n="altWaste">
+                  Compost dry leaves &amp; report open waste burning via civic helpline
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="alternative" value="work_from_home_2days" />
+                <span data-i18n="altWfh">
+                  Work hybrid 2 days/week during severe winter smog weeks
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="alternative" value="green_celebrations" />
+                <span data-i18n="altFestivals">
+                  Commit to firecracker-free winter festivals &amp; RWA pledges
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-secondary" data-i18n="calculateImpactBtn">
+            Calculate My Impact
+          </button>
+        </form>
+
+        <div id="impact-results" class="impact-results" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <p data-i18n="footerNote">
+          Smogwise · Open-Meteo live data · Server-side Gemini AI with deterministic offline
+          fallback.
+        </p>
+        <p class="muted-label" data-i18n="privacyNotice">
+          Privacy Notice: Smogwise stores no profiles, chats, or personal data on the server and
+          never logs user inputs or API keys. Only minimal air-quality context is sent to Gemini
+          when generating your plan.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
