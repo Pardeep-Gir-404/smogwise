@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -205,6 +205,27 @@
             fill="currentColor"
           />
         </symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+          <path d="m12 5-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12l-7-7Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-hero-art" viewBox="0 0 220 140">
+          <rect x="16" y="64" width="22" height="58" rx="4" fill="currentColor" opacity="0.2" />
+          <rect x="44" y="42" width="26" height="80" rx="4" fill="currentColor" opacity="0.28" />
+          <rect x="150" y="48" width="26" height="74" rx="4" fill="currentColor" opacity="0.25" />
+          <rect x="182" y="70" width="20" height="52" rx="4" fill="currentColor" opacity="0.18" />
+          <path
+            d="M107 20h6v32l24 15c10 6 16 17 16 29v10a10 10 0 0 1-10 10h-22a4 4 0 0 1-4-4V70l-7-4-7 4v42a4 4 0 0 1-4 4H77a10 10 0 0 1-10-10V96c0-12 6-23 16-29l24-15V20Z"
+            fill="currentColor"
+            opacity="0.88"
+          />
+          <path
+            d="M12 126c34-10 66 6 98-2s64 6 98-4"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
         <symbol id="icon-skyline" viewBox="0 0 180 72">
           <rect x="10" y="34" width="22" height="32" rx="3" fill="currentColor" opacity="0.22" />
           <rect x="38" y="22" width="26" height="44" rx="3" fill="currentColor" opacity="0.32" />
@@ -222,19 +243,24 @@
       </defs>
     </svg>
 
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="ambient-blob ambient-blob--teal"></span>
+      <span class="ambient-blob ambient-blob--violet"></span>
+      <span class="ambient-blob ambient-blob--amber"></span>
+      <span class="ambient-blob ambient-blob--indigo"></span>
+      <span class="ambient-grain"></span>
+    </div>
+
     <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="haze-layer" aria-hidden="true">
-        <span class="haze-blob haze-blob--one"></span>
-        <span class="haze-blob haze-blob--two"></span>
-      </div>
-
+    <header id="top" class="site-header">
       <div class="container top-bar">
         <div class="brand">
-          <svg class="brand-mark" width="32" height="32" aria-hidden="true" focusable="false">
-            <use href="#icon-smogwise"></use>
-          </svg>
+          <span class="icon-orb">
+            <svg class="brand-mark" width="28" height="28" aria-hidden="true" focusable="false">
+              <use href="#icon-smogwise"></use>
+            </svg>
+          </span>
           <span class="brand-name" data-i18n="appTitle">Smogwise</span>
         </div>
 
@@ -251,22 +277,29 @@
           <div class="control-group">
             <label for="theme-select" data-i18n="themeLabel">Theme</label>
             <select id="theme-select" name="theme">
-              <option value="light" data-i18n="themeLight">Light</option>
               <option value="dark" data-i18n="themeDark">Dark</option>
+              <option value="light" data-i18n="themeLight">Light</option>
               <option value="high-contrast" data-i18n="themeContrast">High Contrast</option>
             </select>
           </div>
         </nav>
       </div>
 
-      <div class="container hero-content">
-        <h1 class="hero-headline" data-i18n="heroHeadline">Be smogwise</h1>
-        <p class="hero-tagline" data-i18n="tagline">Be smogwise: breathe smarter, every day.</p>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">
-          Real-time winter smog intelligence, low-cost indoor air hacks, and personalised
-          emission-saving routines for your household.
-        </p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-headline" data-i18n="heroHeadline">Be smogwise</h1>
+          <p class="hero-tagline">Breathe smarter, every day.</p>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Real-time winter smog intelligence, low-cost indoor air hacks, and personalised
+            emission-saving routines for your household.
+          </p>
+        </div>
+        <svg class="hero-art" width="220" height="140" aria-hidden="true" focusable="false">
+          <use href="#icon-hero-art"></use>
+        </svg>
+      </div>
 
+      <div class="container hero-content">
         <div class="hero-search-card">
           <form id="city-search-form" class="search-form" novalidate>
             <div class="field search-field">
@@ -388,9 +421,11 @@
       <!-- SECTION 1: LIVE AQI HERO -->
       <section id="section-air" class="card reveal-section" aria-labelledby="air-heading">
         <div class="section-title-row">
-          <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
-            <use href="#icon-search"></use>
-          </svg>
+          <span class="icon-orb">
+            <svg class="section-icon" width="20" height="20" aria-hidden="true" focusable="false">
+              <use href="#icon-search"></use>
+            </svg>
+          </span>
           <h2 id="air-heading" data-i18n="airSectionTitle">1. Check Your Local Air Quality</h2>
         </div>
 
@@ -428,9 +463,11 @@
       <!-- SECTION 2: HOUSEHOLD PROFILE -->
       <section id="section-profile" class="card reveal-section" aria-labelledby="profile-heading">
         <div class="section-title-row">
-          <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
-            <use href="#icon-indoor"></use>
-          </svg>
+          <span class="icon-orb">
+            <svg class="section-icon" width="20" height="20" aria-hidden="true" focusable="false">
+              <use href="#icon-indoor"></use>
+            </svg>
+          </span>
           <h2 id="profile-heading" data-i18n="profileSectionTitle">
             2. Household Profile &amp; Lifestyle
           </h2>
@@ -942,9 +979,11 @@
       >
         <div class="section-header-row">
           <div class="section-title-row">
-            <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
-              <use href="#icon-green"></use>
-            </svg>
+            <span class="icon-orb">
+              <svg class="section-icon" width="20" height="20" aria-hidden="true" focusable="false">
+                <use href="#icon-green"></use>
+              </svg>
+            </span>
             <h2 id="plan-heading" data-i18n="planSectionTitle">
               3. Your Personalised Smogwise Action Plan
             </h2>
@@ -1045,9 +1084,11 @@
       >
         <div class="section-header-row">
           <div class="section-title-row">
-            <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
-              <use href="#icon-community"></use>
-            </svg>
+            <span class="icon-orb">
+              <svg class="section-icon" width="20" height="20" aria-hidden="true" focusable="false">
+                <use href="#icon-community"></use>
+              </svg>
+            </span>
             <h2 id="chat-heading" data-i18n="chatSectionTitle">4. Ask Follow-up Questions</h2>
           </div>
           <button type="button" id="chat-clear-btn" class="btn btn-link" data-i18n="chatClearBtn">
@@ -1088,9 +1129,11 @@
       <!-- SECTION 5: IMPACT CALCULATOR -->
       <section id="section-impact" class="card reveal-section" aria-labelledby="impact-heading">
         <div class="section-title-row">
-          <svg class="section-icon" width="22" height="22" aria-hidden="true" focusable="false">
-            <use href="#icon-impact"></use>
-          </svg>
+          <span class="icon-orb">
+            <svg class="section-icon" width="20" height="20" aria-hidden="true" focusable="false">
+              <use href="#icon-impact"></use>
+            </svg>
+          </span>
           <h2 id="impact-heading" data-i18n="impactSectionTitle">
             5. Impact &amp; Sustainable Alternatives Calculator
           </h2>
@@ -1169,6 +1212,12 @@
         </p>
       </div>
     </footer>
+
+    <a id="back-to-top-btn" class="back-to-top no-print" href="#top" aria-label="Back to top">
+      <svg width="20" height="20" aria-hidden="true" focusable="false">
+        <use href="#icon-arrow-up"></use>
+      </svg>
+    </a>
 
     <script type="module" src="/js/app.js"></script>
   </body>

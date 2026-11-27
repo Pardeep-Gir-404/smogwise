@@ -210,6 +210,13 @@ function bindStepperAndReveal() {
   for (const sec of sections) {
     observer.observe(sec);
   }
+
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 280);
+    });
+  }
 }
 
 async function runImpactCalculation() {

@@ -164,6 +164,11 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
       false
     );
 
+    // Back-to-top button reacts to scroll position
+    Object.defineProperty(dom.window, 'scrollY', { value: 400, configurable: true });
+    dom.window.dispatchEvent(new dom.window.Event('scroll'));
+    expect(document.getElementById('back-to-top-btn').classList.contains('is-visible')).toBe(true);
+
     // Stepper navigation click
     document.querySelector('.step-pill[data-step="section-plan"]').click();
     expect(

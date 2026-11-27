@@ -1,6 +1,32 @@
 import { clearElement, createAqiIcon, el, useIcon } from './dom.js';
 import { t } from './i18n.js';
 
+/**
+ * Animates a numeric element from 0 to targetValue unless reduced motion is active.
+ *
+ * @param {Element} element Target text node holder.
+ * @param {number} targetValue Final integer AQI value.
+ */
+export function animateCountUp(element, targetValue) {
+  const target = Math.max(0, Math.round(Number(targetValue) || 0));
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  if (reduced || typeof window.requestAnimationFrame !== 'function' || target === 0) {
+    element.textContent = String(target);
+    return;
+  }
+
+  const start = performance.now();
+  const duration = 520;
+  const tick = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    element.textContent = String(Math.round(target * progress));
+    if (progress < 1) {
+      window.requestAnimationFrame(tick);
+    }
+  };
+  window.requestAnimationFrame(tick);
+}
+
 function metricTile(label, value, symbolId = '') {
   const labelRow = symbolId
     ? el('div', { className: 'metric-tile-head' }, [
@@ -21,6 +47,7 @@ function getRingStepClass(usAqi) {
 }
 
 function createAqiRing(air, badge) {
+  const numberEl = el('span', { className: 'aqi-hero-number', text: String(air.usAqi) });
   const ring = el(
     'div',
     {
@@ -30,11 +57,12 @@ function createAqiRing(air, badge) {
     },
     [
       el('div', { className: 'aqi-ring-inner' }, [
-        el('span', { className: 'aqi-hero-number', text: String(air.usAqi) }),
+        numberEl,
         el('span', { className: 'aqi-ring-unit', text: t('metricUsAqi', 'US AQI') }),
       ]),
     ]
   );
+  animateCountUp(numberEl, air.usAqi);
 
   const summary = el('div', { className: 'aqi-ring-summary' }, [
     badge,

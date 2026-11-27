@@ -2,7 +2,7 @@ const THEME_STORAGE_KEY = 'smogwise-theme';
 const VALID_THEMES = new Set(['light', 'dark', 'high-contrast']);
 
 /**
- * Resolves the initial theme from localStorage or OS prefers-color-scheme.
+ * Resolves the initial theme from localStorage, OS preferences, or Night Haze dark default.
  *
  * @returns {'light'|'dark'|'high-contrast'}
  */
@@ -20,11 +20,11 @@ export function resolveInitialTheme() {
     if (window.matchMedia('(prefers-contrast: more)').matches) {
       return 'high-contrast';
     }
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
+    if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light';
     }
   }
-  return 'light';
+  return 'dark';
 }
 
 /**
@@ -34,7 +34,7 @@ export function resolveInitialTheme() {
  * @returns {string} Applied valid theme name.
  */
 export function applyTheme(themeName) {
-  const safeTheme = VALID_THEMES.has(themeName) ? themeName : 'light';
+  const safeTheme = VALID_THEMES.has(themeName) ? themeName : 'dark';
   document.documentElement.setAttribute('data-theme', safeTheme);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, safeTheme);

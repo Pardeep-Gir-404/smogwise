@@ -43,18 +43,18 @@ describe('Frontend ES modules (JSDOM)', () => {
     expect(parent.children).toHaveLength(0);
   });
 
-  test('theme.js resolves and applies light, dark, and high-contrast themes', async () => {
+  test('theme.js resolves Night Haze dark default and switches themes cleanly', async () => {
     setupDomGlobals();
     const { applyTheme, resolveInitialTheme } = await import('../../public/js/theme.js');
 
     window.matchMedia = jest.fn().mockReturnValue({ matches: false });
-    expect(resolveInitialTheme()).toBe('light');
-
-    expect(applyTheme('dark')).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(resolveInitialTheme()).toBe('dark');
 
-    expect(applyTheme('invalid-theme')).toBe('light');
+    expect(applyTheme('light')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(resolveInitialTheme()).toBe('light');
+
+    expect(applyTheme('invalid-theme')).toBe('dark');
   });
 
   test('i18n.js loads dictionary, translates DOM, and updates html lang attribute', async () => {
@@ -279,7 +279,14 @@ describe('Frontend ES modules (JSDOM)', () => {
     window.matchMedia = jest.fn((q) => ({ matches: q.includes('prefers-contrast') }));
     expect(resolveInitialTheme()).toBe('high-contrast');
     window.matchMedia = jest.fn((q) => ({ matches: q.includes('prefers-color-scheme') }));
-    expect(resolveInitialTheme()).toBe('dark');
+    expect(resolveInitialTheme()).toBe('light');
+
+    const { animateCountUp } = await import('../../public/js/renderers.js');
+    const counter = document.createElement('span');
+    window.requestAnimationFrame = jest.fn((cb) => cb(performance.now() + 1000));
+    window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+    animateCountUp(counter, 188);
+    expect(counter.textContent).toBe('188');
 
     // Mock SSE stream response
     const encoder = new TextEncoder();
