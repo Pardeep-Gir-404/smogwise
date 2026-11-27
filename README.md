@@ -146,12 +146,12 @@ Accepts `{ pm25?, usAqi?, alternatives, commuteKmPerDay, householdSize }` and co
 
 ### Screenshots (Planned Capture Views)
 
-| View                            | Description                                                                                                                                                                                                      |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **AQI Hero Card & Empty Guide** | Shows the 3-step onboarding guide with "Try a sample household", then upgrades to the AQI hero number, category icon + text badge, CSS gauge bar, and 3 stat tiles (PM2.5, cigarette equivalence, WHO multiple). |
-| **Health & Sensitivity Chips**  | Accessible keyboard-navigable checkbox chips (`Children at home`, `Older adults (60+)`, `Asthma or other lung/heart condition`, `Pregnancy`, `Work outdoors`) with explicit checkmark + border states.           |
-| **Personalised Action Cards**   | Separate cards for Morning, School/Work, Evening, Indoor Air Hacks, Greener Alternatives, Community Actions, and Your Impact, each with explicit `Impact:` callouts and Copy/Print controls.                     |
-| **Themes & Multilingual**       | Light, Dark, and High-Contrast themes across EN / HI / PA languages, responsive down to 320px.                                                                                                                   |
+| View                            | Description                                                                                                                                                                                                                                                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AQI Hero Card & Empty Guide** | Shows the 3-step onboarding guide with "Try a sample household", then upgrades to the AQI hero number, category icon + text badge, CSS gauge bar, and 3 stat tiles (PM2.5, cigarette equivalence, WHO multiple).                                                                                                      |
+| **Health & Sensitivity Chips**  | Accessible keyboard-navigable checkbox chips grouped into Household, Sensitivities, Surroundings, and Activity (14 options including children, infants, older adults, pets, winter heating, sensitive breathing, heart/BP, allergies, surroundings, and outdoor commute) with explicit SVG checkmark + border states. |
+| **Personalised Action Cards**   | Separate cards for Morning, School/Work, Evening, Indoor Air Hacks, Greener Alternatives, Community Actions, and Your Impact, each with explicit `Impact:` callouts and Copy/Print controls.                                                                                                                          |
+| **Themes & Multilingual**       | Light, Dark, and High-Contrast themes across EN / HI / PA languages, responsive down to 320px.                                                                                                                                                                                                                        |
 
 ---
 

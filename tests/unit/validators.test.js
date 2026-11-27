@@ -33,6 +33,18 @@ describe('Input validators', () => {
       profile: {
         householdSize: 5,
         hasChildren: true,
+        hasInfant: true,
+        hasPets: true,
+        hasWinterHeating: true,
+        hasSensitiveBreathing: true,
+        hasHeartOrBpSensitivity: true,
+        hasAllergyProne: true,
+        nearBusyRoad: true,
+        nearConstructionOrIndustry: true,
+        nearWasteBurning: true,
+        kitchenWithoutChimney: true,
+        workOrExerciseOutdoors: true,
+        twoWheelerOrOpenCommute: true,
         commuteMode: 'car_petrol_diesel',
         cookingFuel: 'lpg',
         homeType: 'apartment',
@@ -45,6 +57,8 @@ describe('Input validators', () => {
     expect(plan.air.usAqi).toBe(200);
     expect(plan.language).toBe('hi');
     expect(plan.profile.hasChildren).toBe(true);
+    expect(plan.profile.hasPets).toBe(true);
+    expect(plan.profile.twoWheelerOrOpenCommute).toBe(true);
     expect(plan.stream).toBe(true);
   });
 

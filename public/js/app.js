@@ -20,6 +20,25 @@ import { applyTheme, resolveInitialTheme } from './theme.js';
 const UNHEALTHY_AQI_THRESHOLD = 151;
 const SAMPLE_AIR_READING = { pm25: 165, usAqi: 215 };
 
+const HEALTH_FIELD_MAP = [
+  ['chip-children', 'hasChildren'],
+  ['chip-infant', 'hasInfant'],
+  ['chip-elderly', 'hasElderly'],
+  ['chip-pets', 'hasPets'],
+  ['chip-heating', 'hasWinterHeating'],
+  ['chip-breathing', 'hasSensitiveBreathing'],
+  ['chip-heart', 'hasHeartOrBpSensitivity'],
+  ['chip-allergy', 'hasAllergyProne'],
+  ['chip-road', 'nearBusyRoad'],
+  ['chip-construction', 'nearConstructionOrIndustry'],
+  ['chip-waste', 'nearWasteBurning'],
+  ['chip-kitchen', 'kitchenWithoutChimney'],
+  ['chip-outdoors', 'workOrExerciseOutdoors'],
+  ['chip-twowheeler', 'twoWheelerOrOpenCommute'],
+];
+
+const URGENT_HEALTH_IDS = ['chip-breathing', 'chip-heart', 'chip-infant', 'chip-elderly'];
+
 const state = {
   location: null,
   air: null,
@@ -44,7 +63,7 @@ function getManualCategory(usAqi) {
       max: 150,
       label: 'Unhealthy for Sensitive Groups',
       icon: 'shield-alert',
-      meaning: 'Children, elderly, and asthma/heart patients face elevated risk.',
+      meaning: 'Children, infants, older adults, and sensitive individuals face elevated risk.',
     },
     {
       key: 'unhealthy',
@@ -93,14 +112,14 @@ function computeLocalAirFromManual({ pm25, usAqi }, cityName) {
 }
 
 function getProfileFromForm() {
+  const flags = {};
+  for (const [id, key] of HEALTH_FIELD_MAP) {
+    flags[key] = Boolean(document.getElementById(id)?.checked);
+  }
   return {
     householdSize: Number(document.getElementById('household-size').value) || 4,
     commuteKmPerDay: Number(document.getElementById('commute-km').value) || 12,
-    hasChildren: document.getElementById('vuln-children').checked,
-    hasElderly: document.getElementById('vuln-elderly').checked,
-    hasRespiratoryOrHeartCondition: document.getElementById('vuln-conditions').checked,
-    hasPregnancy: document.getElementById('vuln-pregnancy').checked,
-    hasOutdoorWorkers: document.getElementById('vuln-outdoor').checked,
+    ...flags,
     commuteMode: document.getElementById('commute-mode').value,
     cookingFuel: document.getElementById('cooking-fuel').value,
     homeType: document.getElementById('home-type').value,
@@ -146,9 +165,8 @@ function updateMedicalUrgencyBanner() {
     return;
   }
   const hasHighAqi = (state.air?.usAqi || 0) >= UNHEALTHY_AQI_THRESHOLD;
-  const hasCondition = document.getElementById('vuln-conditions')?.checked;
-  const hasPregnancy = document.getElementById('vuln-pregnancy')?.checked;
-  banner.classList.toggle('hidden', !(hasHighAqi || hasCondition || hasPregnancy));
+  const hasPriorityFlag = URGENT_HEALTH_IDS.some((id) => document.getElementById(id)?.checked);
+  banner.classList.toggle('hidden', !(hasHighAqi || hasPriorityFlag));
 }
 
 function setActiveStep(sectionId) {
@@ -207,6 +225,7 @@ async function runImpactCalculation() {
     alternatives,
     commuteKmPerDay: profile.commuteKmPerDay,
     householdSize: profile.householdSize,
+    profile,
   });
   renderImpactResults(document.getElementById('impact-results'), result);
 }
@@ -232,9 +251,11 @@ async function applySampleHousehold() {
   document.getElementById('city-search-input').value = 'Delhi';
   document.getElementById('household-size').value = '4';
   document.getElementById('commute-km').value = '16';
-  document.getElementById('vuln-children').checked = true;
-  document.getElementById('vuln-conditions').checked = true;
-  document.getElementById('commute-mode').value = 'car_petrol_diesel';
+  document.getElementById('chip-children').checked = true;
+  document.getElementById('chip-breathing').checked = true;
+  document.getElementById('chip-road').checked = true;
+  document.getElementById('chip-twowheeler').checked = true;
+  document.getElementById('commute-mode').value = 'two_wheeler';
   document.getElementById('budget-level').value = 'low';
   document.getElementById('profile-notes').value = 'School starts 7:30 AM';
 
@@ -488,7 +509,7 @@ function bindControlsAndImpact() {
     loadLanguage(langSelect.value).catch((err) => showAlert(err.message));
   });
 
-  for (const id of ['vuln-conditions', 'vuln-pregnancy']) {
+  for (const id of URGENT_HEALTH_IDS) {
     document.getElementById(id)?.addEventListener('change', updateMedicalUrgencyBanner);
   }
 

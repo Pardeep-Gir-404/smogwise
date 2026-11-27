@@ -4,6 +4,7 @@ import {
   COOKING_FUELS,
   DEFAULT_LANGUAGE,
   HEALTH_METRICS,
+  HEALTH_SENSITIVITY_OPTIONS,
   HOME_TYPES,
   PROMPT_LIMITS,
   SUPPORTED_LANGUAGES,
@@ -212,13 +213,14 @@ export function validateHouseholdProfile(profile = {}, errors = []) {
   const commuteKmPerDay =
     parseOptionalNumber(profile.commuteKmPerDay, 0, 200, 'profile.commuteKmPerDay', errors) ?? 12;
 
+  const flags = {};
+  for (const option of HEALTH_SENSITIVITY_OPTIONS) {
+    flags[option.key] = parseBoolean(profile[option.key]);
+  }
+
   return {
     householdSize: Math.round(householdSize),
-    hasChildren: parseBoolean(profile.hasChildren),
-    hasElderly: parseBoolean(profile.hasElderly),
-    hasRespiratoryOrHeartCondition: parseBoolean(profile.hasRespiratoryOrHeartCondition),
-    hasPregnancy: parseBoolean(profile.hasPregnancy),
-    hasOutdoorWorkers: parseBoolean(profile.hasOutdoorWorkers),
+    ...flags,
     commuteMode: parseEnum(
       profile.commuteMode,
       COMMUTE_MODES,
@@ -329,6 +331,7 @@ export function validateImpactRequest(body) {
       }
     }
   }
+  const profile = body.profile ? validateHouseholdProfile(body.profile, errors) : {};
   if (errors.length > 0) {
     throw new ValidationError('Invalid impact calculation payload.', errors);
   }
@@ -338,5 +341,6 @@ export function validateImpactRequest(body) {
     alternatives,
     commuteKmPerDay,
     householdSize: Math.round(householdSize),
+    profile,
   };
 }

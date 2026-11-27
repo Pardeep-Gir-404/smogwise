@@ -70,13 +70,6 @@
             fill="currentColor"
           />
         </symbol>
-        <symbol id="icon-pregnant" viewBox="0 0 24 24">
-          <circle cx="12" cy="5" r="2.5" fill="currentColor" />
-          <path
-            d="M10 9h3.5c2 0 3.5 1.8 3.5 4.2 0 1.9-1.1 3.3-2.5 3.8V21h-4.5v-4.5H9V11c0-1.1.4-2 1-2Z"
-            fill="currentColor"
-          />
-        </symbol>
         <symbol id="icon-outdoor" viewBox="0 0 24 24">
           <path
             d="M3 10h11a2.5 2.5 0 1 0-2.4-3.1l-1.9-.5A4.5 4.5 0 1 1 14 12H3v-2Zm0 4h14.5a2.5 2.5 0 1 1-2.3 3.4l1.8-.8A.6.6 0 1 0 17.5 16H3v-2Z"
@@ -151,6 +144,64 @@
         <symbol id="icon-check" viewBox="0 0 24 24">
           <path
             d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.3 8.2l-1.4-1.4-9.4 9.4Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-infant" viewBox="0 0 24 24">
+          <circle cx="12" cy="7.5" r="3.5" fill="currentColor" />
+          <path d="M6.5 15.5a5.5 5.5 0 0 1 11 0V20h-11v-4.5Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-pet" viewBox="0 0 24 24">
+          <circle cx="7" cy="9" r="2" fill="currentColor" />
+          <circle cx="12" cy="7" r="2" fill="currentColor" />
+          <circle cx="17" cy="9" r="2" fill="currentColor" />
+          <path
+            d="M7.5 17.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5c0 1.4-1.1 2.5-2.5 2.5h-4c-1.4 0-2.5-1.1-2.5-2.5Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-heating" viewBox="0 0 24 24">
+          <path
+            d="M12 2c2 3 4 4.8 4 8a4 4 0 1 1-8 0c0-1.6.7-3 1.7-4.3.1 1.3.8 2.2 1.8 2.8-.2-2 .1-4.1.5-6.5ZM5 19h14v2H5v-2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+          <path
+            d="M12 20.5 4.9 13.7a4.8 4.8 0 0 1 0-6.8 4.9 4.9 0 0 1 6.9 0L12 7.1l.2-.2a4.9 4.9 0 0 1 6.9 0 4.8 4.8 0 0 1 0 6.8L12 20.5Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-allergy" viewBox="0 0 24 24">
+          <path
+            d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5Zm0 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-road" viewBox="0 0 24 24">
+          <path d="M6 3 3 21h7v-4h4v4h7L18 3H6Zm5 4h2v3h-2V7Zm0 5h2v3h-2v-3Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-factory" viewBox="0 0 24 24">
+          <path
+            d="M2 21V10l6 3V10l6 3V5h4v5h4v11H2Zm5-5v2h2v-2H7Zm5 0v2h2v-2h-2Zm5 0v2h2v-2h-2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-flame" viewBox="0 0 24 24">
+          <path
+            d="M12.5 2C15 5 18 7.5 18 12.2a6 6 0 1 1-12 0c0-2.5 1.1-4.8 2.8-6.4 0 1.8.8 3 2 3.8C10.5 6.8 11.2 4.2 12.5 2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-kitchen" viewBox="0 0 24 24">
+          <path
+            d="M4 4h16v3H4V4Zm2 6h12v10H6V10Zm3 3v4h2v-4H9Zm4 0v4h2v-4h-2Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="icon-scooter" viewBox="0 0 24 24">
+          <path
+            d="M15 4h3v2h-1.8l2 5.5a3.5 3.5 0 1 1-2.1 1.1l-.7-1.6H10l-1.5 2.5A3.5 3.5 0 1 1 5 12h3.8l2.2-4H9V6h4l-1.3 2.5h3.5L14 6h1V4Z"
             fill="currentColor"
           />
         </symbol>
@@ -416,83 +467,375 @@
             <p class="muted-label privacy-hint" data-i18n="healthPrivacyNote">
               Optional. Used only to tailor your plan. Never stored.
             </p>
-            <div class="health-chips-grid">
-              <label class="health-chip" for="vuln-children">
-                <input
-                  type="checkbox"
-                  id="vuln-children"
-                  class="chip-checkbox"
-                  name="hasChildren"
-                />
-                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
-                  <use href="#icon-child"></use>
-                </svg>
-                <span class="chip-text" data-i18n="vulnChildren">Children at home</span>
-                <span class="chip-mark" aria-hidden="true">
-                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
-                </span>
-              </label>
+            <div class="health-chips-groups">
+              <div class="chip-group">
+                <h3 class="chip-group-heading" data-i18n="groupHousehold">Household</h3>
+                <div class="health-chips-grid">
+                  <label class="health-chip" for="chip-children">
+                    <input
+                      type="checkbox"
+                      id="chip-children"
+                      class="chip-checkbox"
+                      name="hasChildren"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-child"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipChildren">Children at home</span>
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
 
-              <label class="health-chip" for="vuln-elderly">
-                <input type="checkbox" id="vuln-elderly" class="chip-checkbox" name="hasElderly" />
-                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
-                  <use href="#icon-elderly"></use>
-                </svg>
-                <span class="chip-text" data-i18n="vulnElderly">Older adults (60+)</span>
-                <span class="chip-mark" aria-hidden="true">
-                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
-                </span>
-              </label>
+                  <label class="health-chip" for="chip-infant">
+                    <input
+                      type="checkbox"
+                      id="chip-infant"
+                      class="chip-checkbox"
+                      name="hasInfant"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-infant"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipInfant">Infant or newborn at home</span>
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
 
-              <label class="health-chip" for="vuln-conditions">
-                <input
-                  type="checkbox"
-                  id="vuln-conditions"
-                  class="chip-checkbox"
-                  name="hasRespiratoryOrHeartCondition"
-                />
-                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
-                  <use href="#icon-lung"></use>
-                </svg>
-                <span class="chip-text" data-i18n="vulnConditions"
-                  >Asthma or other lung/heart condition</span
-                >
-                <span class="chip-mark" aria-hidden="true">
-                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
-                </span>
-              </label>
+                  <label class="health-chip" for="chip-elderly">
+                    <input
+                      type="checkbox"
+                      id="chip-elderly"
+                      class="chip-checkbox"
+                      name="hasElderly"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-elderly"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipElderly">Older adults (60+)</span>
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
 
-              <label class="health-chip" for="vuln-pregnancy">
-                <input
-                  type="checkbox"
-                  id="vuln-pregnancy"
-                  class="chip-checkbox"
-                  name="hasPregnancy"
-                />
-                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
-                  <use href="#icon-pregnant"></use>
-                </svg>
-                <span class="chip-text" data-i18n="vulnPregnancy">Pregnancy</span>
-                <span class="chip-mark" aria-hidden="true">
-                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
-                </span>
-              </label>
+                  <label class="health-chip" for="chip-pets">
+                    <input type="checkbox" id="chip-pets" class="chip-checkbox" name="hasPets" />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-pet"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipPets">Pets at home</span>
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
 
-              <label class="health-chip" for="vuln-outdoor">
-                <input
-                  type="checkbox"
-                  id="vuln-outdoor"
-                  class="chip-checkbox"
-                  name="hasOutdoorWorkers"
-                />
-                <svg class="chip-svg" width="18" height="18" aria-hidden="true" focusable="false">
-                  <use href="#icon-outdoor"></use>
-                </svg>
-                <span class="chip-text" data-i18n="vulnOutdoor">Work outdoors</span>
-                <span class="chip-mark" aria-hidden="true">
-                  <svg width="12" height="12" focusable="false"><use href="#icon-check"></use></svg>
-                </span>
-              </label>
+                  <label class="health-chip" for="chip-heating">
+                    <input
+                      type="checkbox"
+                      id="chip-heating"
+                      class="chip-checkbox"
+                      name="hasWinterHeating"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-heating"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipHeating"
+                      >Winter heating at home (wood, coal or heater)</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="chip-group">
+                <h3 class="chip-group-heading" data-i18n="groupSensitivities">Sensitivities</h3>
+                <div class="health-chips-grid">
+                  <label class="health-chip" for="chip-breathing">
+                    <input
+                      type="checkbox"
+                      id="chip-breathing"
+                      class="chip-checkbox"
+                      name="hasSensitiveBreathing"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-lung"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipBreathing"
+                      >Sensitive breathing (cough, wheeze, tight chest)</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="health-chip" for="chip-heart">
+                    <input
+                      type="checkbox"
+                      id="chip-heart"
+                      class="chip-checkbox"
+                      name="hasHeartOrBpSensitivity"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-heart"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipHeart"
+                      >Heart or blood pressure sensitivity</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="health-chip" for="chip-allergy">
+                    <input
+                      type="checkbox"
+                      id="chip-allergy"
+                      class="chip-checkbox"
+                      name="hasAllergyProne"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-allergy"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipAllergy"
+                      >Allergy-prone (sneezing, itchy eyes)</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="chip-group">
+                <h3 class="chip-group-heading" data-i18n="groupSurroundings">Surroundings</h3>
+                <div class="health-chips-grid">
+                  <label class="health-chip" for="chip-road">
+                    <input
+                      type="checkbox"
+                      id="chip-road"
+                      class="chip-checkbox"
+                      name="nearBusyRoad"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-road"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipRoad">Live near a busy road</span>
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="health-chip" for="chip-construction">
+                    <input
+                      type="checkbox"
+                      id="chip-construction"
+                      class="chip-checkbox"
+                      name="nearConstructionOrIndustry"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-factory"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipConstruction"
+                      >Live near construction or industry</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="health-chip" for="chip-waste">
+                    <input
+                      type="checkbox"
+                      id="chip-waste"
+                      class="chip-checkbox"
+                      name="nearWasteBurning"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-flame"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipWaste"
+                      >Waste or garbage burning nearby</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="health-chip" for="chip-kitchen">
+                    <input
+                      type="checkbox"
+                      id="chip-kitchen"
+                      class="chip-checkbox"
+                      name="kitchenWithoutChimney"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-kitchen"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipKitchen"
+                      >Kitchen without chimney or exhaust</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="chip-group">
+                <h3 class="chip-group-heading" data-i18n="groupActivity">Activity</h3>
+                <div class="health-chips-grid">
+                  <label class="health-chip" for="chip-outdoors">
+                    <input
+                      type="checkbox"
+                      id="chip-outdoors"
+                      class="chip-checkbox"
+                      name="workOrExerciseOutdoors"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-outdoor"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipOutdoors"
+                      >Work or exercise outdoors</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="health-chip" for="chip-twowheeler">
+                    <input
+                      type="checkbox"
+                      id="chip-twowheeler"
+                      class="chip-checkbox"
+                      name="twoWheelerOrOpenCommute"
+                    />
+                    <svg
+                      class="chip-svg"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-scooter"></use>
+                    </svg>
+                    <span class="chip-text" data-i18n="chipTwoWheeler"
+                      >Two-wheeler or open-air commute</span
+                    >
+                    <span class="chip-mark" aria-hidden="true">
+                      <svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </span>
+                  </label>
+                </div>
+              </div>
             </div>
           </fieldset>
 
@@ -653,9 +996,9 @@
           aria-live="polite"
         >
           <p data-i18n="medicalUrgentNotice">
-            Elevated risk detected (high AQI or respiratory/heart/pregnancy sensitivity): keep
-            rescue medication handy, stay indoors in cleaner air, and seek urgent care immediately
-            for breathlessness at rest, chest pain, or wheezing.
+            Elevated sensitivity notice (unhealthy AQI or sensitive breathing, heart/BP, infant, or
+            older adult selected): stay indoors in cleaner air, keep any already-prescribed
+            medicines handy, stay hydrated, and see a doctor promptly if symptoms worsen.
           </p>
         </div>
 
@@ -686,10 +1029,10 @@
             <span data-i18n="medicalBannerTitle">When to see a doctor</span>
           </summary>
           <p data-i18n="medicalBannerBody">
-            Smogwise offers educational guidance, not medical care. Seek urgent medical attention
-            for shortness of breath at rest, chest pain or tightness, bluish lips or nails,
-            persistent wheezing, confusion/dizziness, or if an asthma rescue inhaler does not
-            relieve symptoms.
+            Smogwise offers general wellness guidance only (no medication or dosage advice). Keep
+            any already-prescribed medicines handy, stay hydrated, and seek urgent medical care if
+            anyone experiences breathlessness at rest, chest pain or tightness, bluish lips or
+            nails, dizziness, or worsening symptoms.
           </p>
         </details>
       </section>

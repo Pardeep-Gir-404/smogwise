@@ -25,10 +25,15 @@ describe('ImpactService', () => {
     expect(result.caveats.length).toBeGreaterThanOrEqual(3);
   });
 
-  test('handles empty alternatives gracefully', () => {
-    const result = calculateImpact({ pm25: 22, usAqi: 72, alternatives: ['unknown_ignored'] });
+  test('handles empty alternatives and auto-adds heating/waste actions from profile flags', () => {
+    const result = calculateImpact({
+      pm25: 22,
+      usAqi: 72,
+      alternatives: ['unknown_ignored'],
+      profile: { hasWinterHeating: true, nearWasteBurning: true },
+    });
     expect(result.cigarettesPerDay).toBe(1);
-    expect(result.annualCo2SavedKg).toBe(0);
-    expect(result.breakdown).toEqual([]);
+    expect(result.annualCo2SavedKg).toBe(700);
+    expect(result.breakdown).toHaveLength(2);
   });
 });

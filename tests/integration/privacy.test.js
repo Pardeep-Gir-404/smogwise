@@ -30,7 +30,7 @@ describe('Privacy headers, minimal AI payload, and zero logging/persistence', ()
 
     logger.info('Event', {
       apiKey: 'AIza-secret-123',
-      message: 'My child has asthma',
+      message: 'My child has sensitive breathing',
       notes: 'Flat 4B near highway',
       profile: { hasChildren: true },
       port: 8080,
@@ -42,7 +42,7 @@ describe('Privacy headers, minimal AI payload, and zero logging/persistence', ()
     const err = stderrSpy.mock.calls.map((c) => c[0]).join('');
 
     expect(out).not.toContain('AIza-secret-123');
-    expect(out).not.toContain('My child has asthma');
+    expect(out).not.toContain('My child has sensitive breathing');
     expect(out).not.toContain('Flat 4B');
     expect(out).toContain('[REDACTED]');
     expect(out).toContain('8080');
@@ -50,17 +50,26 @@ describe('Privacy headers, minimal AI payload, and zero logging/persistence', ()
     expect(err).toContain('[REDACTED]');
   });
 
-  test('buildPlanPrompt sends only minimal data (omits lat, lon, country, householdSize)', () => {
+  test('buildPlanPrompt sends only minimal selected flags (omits unselected flags, lat, lon, country, householdSize)', () => {
     const prompt = buildPlanPrompt({
       location: { name: 'Delhi', country: 'India', latitude: 28.65, longitude: 77.23 },
       air: { pm25: 150, usAqi: 201 },
       profile: {
         householdSize: 7,
         hasChildren: true,
+        hasInfant: false,
         hasElderly: false,
-        hasRespiratoryOrHeartCondition: false,
-        hasPregnancy: false,
-        hasOutdoorWorkers: false,
+        hasPets: false,
+        hasWinterHeating: false,
+        hasSensitiveBreathing: false,
+        hasHeartOrBpSensitivity: false,
+        hasAllergyProne: false,
+        nearBusyRoad: false,
+        nearConstructionOrIndustry: false,
+        nearWasteBurning: false,
+        kitchenWithoutChimney: false,
+        workOrExerciseOutdoors: false,
+        twoWheelerOrOpenCommute: false,
         commuteMode: 'public_transit',
         commuteKmPerDay: 14,
         cookingFuel: 'lpg',
@@ -73,6 +82,8 @@ describe('Privacy headers, minimal AI payload, and zero logging/persistence', ()
     });
 
     expect(prompt).toContain('Delhi');
+    expect(prompt).toContain('children at home');
+    expect(prompt).not.toContain('pets at home');
     expect(prompt).not.toContain('28.65');
     expect(prompt).not.toContain('77.23');
     expect(prompt).not.toContain('India');

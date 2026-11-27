@@ -640,6 +640,20 @@ textarea {
   font-size: var(--text-xs);
 }
 
+.health-chips-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chip-group-heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
 .health-chips-grid {
   display: flex;
   flex-wrap: wrap;

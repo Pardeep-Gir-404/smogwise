@@ -46,7 +46,7 @@ export const AQI_CATEGORIES = Object.freeze([
     color: '#c25400',
     icon: 'shield-alert',
     meaning:
-      'Children, older adults, pregnant individuals, and people with asthma or heart/lung disease face elevated risk.',
+      'Children, infants, older adults, and people with breathing or heart sensitivities face elevated risk.',
   },
   {
     key: 'unhealthy',
@@ -117,6 +117,46 @@ export const HOME_TYPES = Object.freeze([
 ]);
 
 export const BUDGET_LEVELS = Object.freeze(['low', 'medium', 'high']);
+
+/**
+ * Canonical 14 optional health & sensitivity profile flags grouped by category.
+ */
+export const HEALTH_SENSITIVITY_OPTIONS = Object.freeze([
+  { key: 'hasChildren', group: 'household', label: 'children at home' },
+  { key: 'hasInfant', group: 'household', label: 'infant or newborn at home' },
+  { key: 'hasElderly', group: 'household', label: 'older adults (60+)' },
+  { key: 'hasPets', group: 'household', label: 'pets at home' },
+  {
+    key: 'hasWinterHeating',
+    group: 'household',
+    label: 'winter heating at home (wood, coal or heater)',
+  },
+  {
+    key: 'hasSensitiveBreathing',
+    group: 'sensitivities',
+    label: 'sensitive breathing (cough, wheeze, tight chest)',
+  },
+  {
+    key: 'hasHeartOrBpSensitivity',
+    group: 'sensitivities',
+    label: 'heart or blood pressure sensitivity',
+  },
+  { key: 'hasAllergyProne', group: 'sensitivities', label: 'allergy-prone (sneezing, itchy eyes)' },
+  { key: 'nearBusyRoad', group: 'surroundings', label: 'live near a busy road' },
+  {
+    key: 'nearConstructionOrIndustry',
+    group: 'surroundings',
+    label: 'live near construction or industry',
+  },
+  { key: 'nearWasteBurning', group: 'surroundings', label: 'waste or garbage burning nearby' },
+  {
+    key: 'kitchenWithoutChimney',
+    group: 'surroundings',
+    label: 'kitchen without chimney or exhaust',
+  },
+  { key: 'workOrExerciseOutdoors', group: 'activity', label: 'work or exercise outdoors' },
+  { key: 'twoWheelerOrOpenCommute', group: 'activity', label: 'two-wheeler or open-air commute' },
+]);
 
 /**
  * Sustainable alternatives with conservative annual CO2 savings (kg CO2e/year)

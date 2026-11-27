@@ -145,8 +145,21 @@ describe('Frontend app.js orchestration (JSDOM)', () => {
     // Sample household button & AQI-reactive body attribute
     document.getElementById('sample-household-btn').click();
     await new Promise((r) => setTimeout(r, 40));
-    expect(document.getElementById('vuln-children').checked).toBe(true);
+    expect(document.getElementById('chip-children').checked).toBe(true);
+    expect(document.getElementById('chip-breathing').checked).toBe(true);
     expect(document.body.dataset.aqiBand).toBe('very_unhealthy');
+    expect(document.getElementById('medical-urgent-alert').classList.contains('hidden')).toBe(
+      false
+    );
+
+    // Check urgent banner reacts to chip-infant/chip-elderly/chip-heart on Good AQI
+    document.getElementById('manual-pm25-input').value = '5';
+    document.getElementById('manual-aqi-input').value = '25';
+    document.getElementById('manual-aqi-panel').dispatchEvent(new dom.window.Event('submit'));
+    await new Promise((r) => setTimeout(r, 20));
+    document.getElementById('chip-breathing').checked = false;
+    document.getElementById('chip-heart').checked = true;
+    document.getElementById('chip-heart').dispatchEvent(new dom.window.Event('change'));
     expect(document.getElementById('medical-urgent-alert').classList.contains('hidden')).toBe(
       false
     );

@@ -24,14 +24,22 @@ export function calculateImpact({
   alternatives = [],
   commuteKmPerDay = 12,
   householdSize = 4,
+  profile = {},
 }) {
   const health = calculatePm25HealthEquivalents(pm25);
   const category = getAqiCategory(usAqi);
 
   let annualCo2SavedKg = 0;
   const breakdown = [];
+  const effectiveAlts = new Set(alternatives);
+  if (profile.hasWinterHeating) {
+    effectiveAlts.add('clean_heating_shift');
+  }
+  if (profile.nearWasteBurning) {
+    effectiveAlts.add('no_waste_burning');
+  }
 
-  for (const id of alternatives) {
+  for (const id of effectiveAlts) {
     const spec = SUSTAINABLE_ALTERNATIVES[id];
     if (!spec) {
       continue;

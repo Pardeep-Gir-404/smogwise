@@ -172,7 +172,7 @@ smogwise/
 - **Unit Tests:**
   - `aqi.test.js`: US EPA PM2.5 <-> AQI piecewise linear breakpoints, category classification, boundary clamping, invalid input rejection.
   - `impactService.test.js`: Cigarettes-equivalent (`22 µg/m³` rule), WHO annual (`5 µg/m³`) & 24h (`15 µg/m³`) multiples, CO₂ savings per alternative, hedged caveats.
-  - `ruleEngineService.test.js`: Output structure for all severity bands, vulnerable household profiles (asthma, elderly, pregnancy, children, outdoor workers, low budget, biomass cooking), presence of `Impact:` lines, winter causes, community actions, medical disclaimer, EN/HI/PA support.
+  - `ruleEngineService.test.js`: Output structure for all severity bands, all 14 household/sensitivity/surroundings/activity options, presence of `Impact:` lines, winter causes, community actions, general-wellness medical disclaimer, EN/HI/PA support.
   - `validators.test.js`: Valid/invalid payloads across `/air`, `/plan`, `/chat`, `/impact`, sanitisation edge cases.
   - `cache.test.js`: TTL expiration, LRU/max-size eviction, key isolation.
   - `promptGuard.test.js`: Control char stripping, length caps, injection detection, safe delimiter wrapping.
