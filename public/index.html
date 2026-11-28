@@ -10,6 +10,7 @@
     <title>Smogwise — Be smogwise: breathe smarter, every day.</title>
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
+
   <body>
     <!-- Inline SVG symbol sprite (zero external CDNs, CSP-safe) -->
     <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -251,7 +252,7 @@
       <span class="ambient-grain"></span>
     </div>
 
-    <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to main content</a>
+    <a class="skip-link" href="#section-air" data-i18n="skipLink">Skip to main content</a>
 
     <header id="top" class="site-header">
       <div class="container top-bar">
@@ -264,7 +265,7 @@
           <span class="brand-name" data-i18n="appTitle">Smogwise</span>
         </div>
 
-        <nav class="header-controls" aria-label="Display settings">
+        <div class="control-row">
           <div class="control-group">
             <label for="language-select" data-i18n="languageLabel">Language</label>
             <select id="language-select" name="language">
@@ -282,7 +283,7 @@
               <option value="high-contrast" data-i18n="themeContrast">High Contrast</option>
             </select>
           </div>
-        </nav>
+        </div>
       </div>
 
       <div class="container hero-grid">
@@ -414,11 +415,10 @@
       </div>
     </nav>
 
-    <main id="main-content" class="container main-grid" tabindex="-1">
-      <div id="global-alert" class="alert-banner hidden" role="alert" aria-live="assertive"></div>
-      <div id="toast-region" class="toast-banner hidden" role="status" aria-live="polite"></div>
+    <main class="container main-stack">
+      <div id="global-alert" class="alert hidden" role="alert"></div>
 
-      <!-- SECTION 1: LIVE AQI HERO -->
+      <!-- SECTION 1: LIVE AQI -->
       <section id="section-air" class="card reveal-section" aria-labelledby="air-heading">
         <div class="section-title-row">
           <span class="icon-orb">
@@ -429,7 +429,7 @@
           <h2 id="air-heading" data-i18n="airSectionTitle">1. Check Your Local Air Quality</h2>
         </div>
 
-        <div id="air-status" class="air-card-container" aria-live="polite">
+        <div id="air-status" class="air-status" aria-live="polite">
           <div class="empty-guide">
             <svg
               class="empty-illustration"
@@ -525,13 +525,11 @@
                       <use href="#icon-child"></use>
                     </svg>
                     <span class="chip-text" data-i18n="chipChildren">Children at home</span>
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-infant">
                     <input
                       type="checkbox"
@@ -549,13 +547,11 @@
                       <use href="#icon-infant"></use>
                     </svg>
                     <span class="chip-text" data-i18n="chipInfant">Infant or newborn at home</span>
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-elderly">
                     <input
                       type="checkbox"
@@ -573,13 +569,11 @@
                       <use href="#icon-elderly"></use>
                     </svg>
                     <span class="chip-text" data-i18n="chipElderly">Older adults (60+)</span>
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-pets">
                     <input type="checkbox" id="chip-pets" class="chip-checkbox" name="hasPets" />
                     <svg
@@ -592,13 +586,11 @@
                       <use href="#icon-pet"></use>
                     </svg>
                     <span class="chip-text" data-i18n="chipPets">Pets at home</span>
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-heating">
                     <input
                       type="checkbox"
@@ -618,11 +610,10 @@
                     <span class="chip-text" data-i18n="chipHeating"
                       >Winter heating at home (wood, coal or heater)</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
                 </div>
               </div>
@@ -649,13 +640,11 @@
                     <span class="chip-text" data-i18n="chipBreathing"
                       >Sensitive breathing (cough, wheeze, tight chest)</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-heart">
                     <input
                       type="checkbox"
@@ -675,13 +664,11 @@
                     <span class="chip-text" data-i18n="chipHeart"
                       >Heart or blood pressure sensitivity</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-allergy">
                     <input
                       type="checkbox"
@@ -701,11 +688,10 @@
                     <span class="chip-text" data-i18n="chipAllergy"
                       >Allergy-prone (sneezing, itchy eyes)</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
                 </div>
               </div>
@@ -730,13 +716,11 @@
                       <use href="#icon-road"></use>
                     </svg>
                     <span class="chip-text" data-i18n="chipRoad">Live near a busy road</span>
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-construction">
                     <input
                       type="checkbox"
@@ -756,13 +740,11 @@
                     <span class="chip-text" data-i18n="chipConstruction"
                       >Live near construction or industry</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-waste">
                     <input
                       type="checkbox"
@@ -782,13 +764,11 @@
                     <span class="chip-text" data-i18n="chipWaste"
                       >Waste or garbage burning nearby</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-kitchen">
                     <input
                       type="checkbox"
@@ -808,11 +788,10 @@
                     <span class="chip-text" data-i18n="chipKitchen"
                       >Kitchen without chimney or exhaust</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
                 </div>
               </div>
@@ -839,13 +818,11 @@
                     <span class="chip-text" data-i18n="chipOutdoors"
                       >Work or exercise outdoors</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
-
                   <label class="health-chip" for="chip-twowheeler">
                     <input
                       type="checkbox"
@@ -865,11 +842,10 @@
                     <span class="chip-text" data-i18n="chipTwoWheeler"
                       >Two-wheeler or open-air commute</span
                     >
-                    <span class="chip-mark" aria-hidden="true">
-                      <svg width="12" height="12" focusable="false">
-                        <use href="#icon-check"></use>
-                      </svg>
-                    </span>
+                    <span class="chip-mark" aria-hidden="true"
+                      ><svg width="12" height="12" focusable="false">
+                        <use href="#icon-check"></use></svg
+                    ></span>
                   </label>
                 </div>
               </div>
@@ -915,13 +891,10 @@
                 <option value="apartment" selected data-i18n="homeApartment">
                   Apartment / Flat
                 </option>
-                <option value="independent_house" data-i18n="homeIndependent">
-                  Independent House
+                <option value="independent_house" data-i18n="homeHouse">Independent house</option>
+                <option value="poorly_sealed" data-i18n="homeLeaky">
+                  Small / poorly sealed home
                 </option>
-                <option value="semi_open_home" data-i18n="homeSemiOpen">
-                  Semi-open / High-draft Home
-                </option>
-                <option value="sealed_ac_home" data-i18n="homeSealedAc">Sealed AC Home</option>
               </select>
             </div>
 
@@ -947,9 +920,9 @@
           </label>
 
           <div class="field">
-            <label for="profile-notes" data-i18n="notesLabel">
-              Optional household context (e.g., school hours, floor level)
-            </label>
+            <label for="profile-notes" data-i18n="notesLabel"
+              >Optional household context (e.g., school hours, floor level)</label
+            >
             <textarea
               id="profile-notes"
               name="notes"
@@ -971,7 +944,7 @@
         </form>
       </section>
 
-      <!-- SECTION 3: AI PERSONALISED PLAN & PRINTABLE CHECKLIST -->
+      <!-- SECTION 3: PERSONALISED PLAN -->
       <section
         id="section-plan"
         class="card card-wide reveal-section"
@@ -1011,7 +984,7 @@
               class="btn btn-secondary hidden"
               data-i18n="speakStopBtn"
             >
-              Stop Audio
+              Stop
             </button>
             <button type="button" id="copy-plan-btn" class="btn btn-secondary" disabled>
               <svg width="16" height="16" aria-hidden="true" focusable="false">
@@ -1149,39 +1122,39 @@
             <div class="checkbox-stack">
               <label class="check-item">
                 <input type="checkbox" name="alternative" value="carpool_or_metro" checked />
-                <span data-i18n="altCarpool">
-                  Shift solo car/bike commute to metro, bus, or 3-person carpool
-                </span>
+                <span data-i18n="altCarpool"
+                  >Shift solo car/bike commute to metro, bus, or 3-person carpool</span
+                >
               </label>
               <label class="check-item">
                 <input type="checkbox" name="alternative" value="clean_cooking_shift" />
-                <span data-i18n="altCooking">
-                  Switch solid biomass cooking (wood/dung) to LPG or induction
-                </span>
+                <span data-i18n="altCooking"
+                  >Switch solid biomass cooking (wood/dung) to LPG or induction</span
+                >
               </label>
               <label class="check-item">
                 <input type="checkbox" name="alternative" value="clean_heating_shift" />
-                <span data-i18n="altHeating">
-                  Replace coal/wood braziers with electric oil radiator &amp; draft sealing
-                </span>
+                <span data-i18n="altHeating"
+                  >Replace coal/wood braziers with electric oil radiator &amp; draft sealing</span
+                >
               </label>
               <label class="check-item">
                 <input type="checkbox" name="alternative" value="no_waste_burning" checked />
-                <span data-i18n="altWaste">
-                  Compost dry leaves &amp; report open waste burning via civic helpline
-                </span>
+                <span data-i18n="altWaste"
+                  >Compost dry leaves &amp; report open waste burning via civic helpline</span
+                >
               </label>
               <label class="check-item">
                 <input type="checkbox" name="alternative" value="work_from_home_2days" />
-                <span data-i18n="altWfh">
-                  Work hybrid 2 days/week during severe winter smog weeks
-                </span>
+                <span data-i18n="altWfh"
+                  >Work hybrid 2 days/week during severe winter smog weeks</span
+                >
               </label>
               <label class="check-item">
                 <input type="checkbox" name="alternative" value="green_celebrations" />
-                <span data-i18n="altFestivals">
-                  Commit to firecracker-free winter festivals &amp; RWA pledges
-                </span>
+                <span data-i18n="altFestivals"
+                  >Commit to firecracker-free winter festivals &amp; RWA pledges</span
+                >
               </label>
             </div>
           </fieldset>
@@ -1194,6 +1167,14 @@
         <div id="impact-results" class="impact-results" aria-live="polite"></div>
       </section>
     </main>
+
+    <a id="back-to-top-btn" class="back-to-top no-print" href="#top" aria-label="Back to top">
+      <svg width="20" height="20" aria-hidden="true" focusable="false">
+        <use href="#icon-arrow-up"></use>
+      </svg>
+    </a>
+
+    <div id="toast-region" class="toast hidden" role="status" aria-live="polite"></div>
 
     <footer class="site-footer no-print">
       <div class="container footer-stack">
@@ -1212,12 +1193,6 @@
         </p>
       </div>
     </footer>
-
-    <a id="back-to-top-btn" class="back-to-top no-print" href="#top" aria-label="Back to top">
-      <svg width="20" height="20" aria-hidden="true" focusable="false">
-        <use href="#icon-arrow-up"></use>
-      </svg>
-    </a>
 
     <script type="module" src="/js/app.js"></script>
   </body>

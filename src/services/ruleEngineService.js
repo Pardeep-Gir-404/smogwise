@@ -1,6 +1,19 @@
 import { HEALTH_SENSITIVITY_OPTIONS, SUPPORTED_LANGUAGES } from '../config/constants.js';
 import { calculatePm25HealthEquivalents, getAqiCategory } from '../utils/aqi.js';
 
+const DEFAULT_COMMUTE_MODE = 'public_transit';
+const DEFAULT_COOKING_FUEL = 'lpg';
+const DEFAULT_COMMUTE_KM_PER_DAY = 12;
+
+const ACRONYM_PATTERN = /\b(lpg|png)\b/gi;
+
+const GREETING_PATTERN = /\b(hi|hello|hey|namaste|help)\b|what (can )?(you|i)( can)? do/;
+const MASK_PATTERN = /mask|n95|commute|outdoor|walk|run|two-wheeler|scooter/;
+const SCHOOL_PATTERN = /school|child|kid|baby|infant|student/;
+const SLEEP_PATTERN = /sleep|night|bedroom|bed\b/;
+const INDOOR_PATTERN = /purifier|indoor|filter|window|clean|fan|mop|road|dust|pet|kitchen/;
+const BURNING_PATTERN = /cook|lpg|wood|smoke|heat|fire|burn|stubble|cracker|garbage/;
+
 const TRANSLATIONS = {
   en: {
     planTitle: (city, aqi, pm25, label) =>
@@ -19,6 +32,9 @@ const TRANSLATIONS = {
     disclaimer:
       'Medical disclaimer: Smogwise offers general wellness guidance only (no medication or dosage advice). Keep any already-prescribed medicines handy, stay hydrated, and seek urgent medical care if anyone experiences breathlessness at rest, chest pain or tightness, bluish lips/nails, dizziness, or worsening symptoms.',
     chatFallbackHeader: (city, aqi) => `Smogwise Guidance (${city}, US AQI ${aqi}):`,
+    chatHelp:
+      'I can help with: daily routine, masks and commute, school and children, indoor air and purifiers, cooking and heating, sleep, and your pollution impact. Try: "Is it safe for my child to go to school?"',
+    offlineNote: 'Offline guidance mode (rule-based answers).',
   },
   hi: {
     planTitle: (city, aqi, pm25, label) =>
@@ -37,6 +53,9 @@ const TRANSLATIONS = {
     disclaimer:
       'चिकित्सा अस्वीकरण: स्मॉगवाइज़ केवल सामान्य स्वास्थ्य मार्गदर्शन देता है (कोई दवा या खुराक सलाह नहीं)। पहले से निर्धारित दवाएं पास रखें, पर्याप्त पानी पिएं, और आराम में सांस फूलने, सीने में दर्द/जकड़न, होंठ नीले पड़ने या लक्षण बढ़ने पर तुरंत डॉक्टर से मिलें।',
     chatFallbackHeader: (city, aqi) => `स्मॉगवाइज़ मार्गदर्शन (${city}, US AQI ${aqi}):`,
+    chatHelp:
+      'मैं इनमें मदद कर सकता हूँ: दैनिक दिनचर्या, मास्क व यात्रा, स्कूल व बच्चे, घर की हवा, खाना पकाना व हीटिंग, नींद और आपका प्रदूषण प्रभाव।',
+    offlineNote: 'ऑफ़लाइन मार्गदर्शन मोड (नियम-आधारित उत्तर)।',
   },
   pa: {
     planTitle: (city, aqi, pm25, label) =>
@@ -55,6 +74,9 @@ const TRANSLATIONS = {
     disclaimer:
       'ਡਾਕਟਰੀ ਸੂਚਨਾ: ਸਮੌਗਵਾਈਜ਼ ਸਿਰਫ਼ ਆਮ ਸਿਹਤ ਮਾਰਗਦਰਸ਼ਨ ਦਿੰਦਾ ਹੈ (ਕੋਈ ਦਵਾਈ ਜਾਂ ਖੁਰਾਕ ਸਲਾਹ ਨਹੀਂ)। ਪਹਿਲਾਂ ਤੋਂ ਤਜਵੀਜ਼ ਦਵਾਈਆਂ ਨੇੜੇ ਰੱਖੋ, ਪਾਣੀ ਪੀਂਦੇ ਰਹੋ, ਅਤੇ ਆਰਾਮ ਵੇਲੇ ਸਾਹ ਚੜ੍ਹਨ, ਛਾਤੀ ਵਿੱਚ ਦਰਦ, ਬੁੱਲ੍ਹ ਨੀਲੇ ਪੈਣ ਜਾਂ ਲੱਛਣ ਵਧਣ ਤੇ ਤੁਰੰਤ ਡਾਕਟਰ ਕੋਲ ਜਾਓ।',
     chatFallbackHeader: (city, aqi) => `ਸਮੌਗਵਾਈਜ਼ ਸਲਾਹ (${city}, US AQI ${aqi}):`,
+    chatHelp:
+      'ਮੈਂ ਇਹਨਾਂ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ: ਰੋਜ਼ਾਨਾ ਰੁਟੀਨ, ਮਾਸਕ ਤੇ ਸਫ਼ਰ, ਸਕੂਲ ਤੇ ਬੱਚੇ, ਘਰ ਦੀ ਹਵਾ, ਰਸੋਈ ਤੇ ਹੀਟਿੰਗ, ਨੀਂਦ ਅਤੇ ਤੁਹਾਡਾ ਪ੍ਰਦੂਸ਼ਣ ਪ੍ਰਭਾਵ।',
+    offlineNote: 'ਆਫ਼ਲਾਈਨ ਮਾਰਗਦਰਸ਼ਨ ਮੋਡ (ਨਿਯਮ-ਅਧਾਰਿਤ ਜਵਾਬ)।',
   },
 };
 
@@ -89,18 +111,71 @@ const OPTION_TIP_BUILDERS = {
     `- **Two-Wheeler or Open-Air Commute:** Wear a fitted N95 beneath your helmet, keep the visor down, and avoid peak traffic rush hours when possible.\n  ${t.impactPrefix} Visor + N95 sealing sharply reduces direct tailpipe PM2.5 inhalation along traffic corridors by ~85-95%.`,
 };
 
-function buildSelectedGroupSummary(profile) {
-  const labels = HEALTH_SENSITIVITY_OPTIONS.filter((opt) => Boolean(profile[opt.key])).map(
+/**
+ * Turns a snake_case profile value into readable text, tolerating missing values.
+ * Known acronyms such as LPG and PNG are upper-cased.
+ *
+ * @param {string | undefined} value Raw profile value.
+ * @param {string} fallback Value used when the profile field is missing.
+ * @returns {string} Human-readable text.
+ */
+function toReadable(value, fallback) {
+  return String(value || fallback)
+    .replaceAll('_', ' ')
+    .replace(ACRONYM_PATTERN, (match) => match.toUpperCase());
+}
+
+/**
+ * Joins items into natural English: "A", "A and B", "A, B and C".
+ *
+ * @param {string[]} items Items to join.
+ * @returns {string} Readable list.
+ */
+function formatList(items) {
+  if (items.length <= 1) {
+    return items.join('');
+  }
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/**
+ * Collects the labels of every health/household option the user selected.
+ *
+ * @param {object} profile Household profile.
+ * @returns {string[]} Selected option labels.
+ */
+function getSelectedLabels(profile) {
+  return HEALTH_SENSITIVITY_OPTIONS.filter((opt) => Boolean(profile[opt.key])).map(
     (opt) => opt.label
   );
-  return labels.length > 0 ? labels.join(', ') : 'your household';
+}
+
+/**
+ * Summarises selected groups for sentences like "prioritise ... for X".
+ *
+ * @param {object} profile Household profile.
+ * @returns {string} Natural-language summary or "your household".
+ */
+function buildSelectedGroupSummary(profile) {
+  const labels = getSelectedLabels(profile);
+  return labels.length > 0 ? formatList(labels) : 'your household';
+}
+
+/**
+ * Builds an optional ", with extra care for ..." clause.
+ *
+ * @param {object} profile Household profile.
+ * @returns {string} Clause, or an empty string when nothing is selected.
+ */
+function buildExtraCareClause(profile) {
+  const labels = getSelectedLabels(profile);
+  return labels.length > 0 ? `, with extra care for ${formatList(labels)}` : '';
 }
 
 function buildMorningItems(city, usAqi, profile, t) {
-  const summary = buildSelectedGroupSummary(profile);
   const advice =
     usAqi > 150
-      ? `Shift morning exercise indoors and keep ${summary} indoors before 10:00 AM when winter temperature inversion traps exhaust near ground level.`
+      ? `Shift morning exercise indoors and keep your household indoors before 10:00 AM when winter temperature inversion traps exhaust near ground level${buildExtraCareClause(profile)}.`
       : `Keep early outdoor routines brief away from main roads in ${city}; schedule errands near midday (12:00-15:00) when smog disperses slightly.`;
   const items = [
     `- **Morning Inversion Timing (${city}, AQI ${usAqi}):** ${advice}\n  ${t.impactPrefix} Avoiding cold-morning inversion peaks cuts peak-hour PM2.5 inhalation by ~30-50%.`,
@@ -168,14 +243,18 @@ function buildIndoorItems(profile, t) {
 }
 
 function buildAlternativeItems(profile, t) {
-  const commute =
-    profile.commuteMode === 'car_petrol_diesel' || profile.commuteMode === 'two_wheeler'
-      ? `Shift 2-3 weekly ${profile.commuteMode.replaceAll('_', ' ')} trips (${profile.commuteKmPerDay} km/day) to metro, bus, or a 3-person carpool.`
-      : `Maintain lower-emission ${profile.commuteMode.replaceAll('_', ' ')} trips and batch errands together.`;
+  const commuteMode = profile.commuteMode || DEFAULT_COMMUTE_MODE;
+  const commuteKm = profile.commuteKmPerDay ?? DEFAULT_COMMUTE_KM_PER_DAY;
+  const cookingFuel = profile.cookingFuel || DEFAULT_COOKING_FUEL;
+  const isSoloVehicle = commuteMode === 'car_petrol_diesel' || commuteMode === 'two_wheeler';
+
+  const commute = isSoloVehicle
+    ? `Shift 2-3 weekly ${toReadable(commuteMode, DEFAULT_COMMUTE_MODE)} trips (${commuteKm} km/day) to metro, bus, or a 3-person carpool.`
+    : `Keep commuting by ${toReadable(commuteMode, DEFAULT_COMMUTE_MODE)} and batch errands together.`;
   const cooking =
-    profile.cookingFuel === 'biomass_wood_cowdung'
+    cookingFuel === 'biomass_wood_cowdung'
       ? 'Transition from wood or cow-dung fuel to LPG, PNG, or electric induction.'
-      : `Continue clean ${profile.cookingFuel.replaceAll('_', ' ')} cooking with lids on pots to shorten burn time.`;
+      : `Continue clean ${toReadable(cookingFuel, DEFAULT_COOKING_FUEL)} cooking with lids on pots to shorten burn time.`;
 
   const items = [
     `- **Cleaner Commute:** ${commute}\n  ${t.impactPrefix} Shared transit avoids ~300-500 kg CO2/year and reduces street-level NOx and PM2.5 exhaust.`,
@@ -205,7 +284,7 @@ function buildCommunityItems(city, t) {
  * @param {object} params Validated plan request.
  * @returns {object} Structured fallback plan payload.
  */
-export function generateRuleBasedPlan({ location, air, profile, language = 'en' }) {
+export function generateRuleBasedPlan({ location, air, profile = {}, language = 'en' }) {
   const safeLang = SUPPORTED_LANGUAGES.includes(language) ? language : 'en';
   const t = TRANSLATIONS[safeLang];
   const category = getAqiCategory(air.usAqi);
@@ -259,20 +338,36 @@ export function generateRuleBasedChatReply({ message, context, language = 'en' }
   const safeLang = SUPPORTED_LANGUAGES.includes(language) ? language : 'en';
   const t = TRANSLATIONS[safeLang];
   const lower = message.toLowerCase();
-  const { location, air, profile } = context;
+  const { location, air, profile = {} } = context;
+  const header = [t.chatFallbackHeader(location.name, air.usAqi), t.offlineNote, ''];
   const bullets = [];
 
-  if (/mask|n95|commute|school|outdoor|walk|run|two-wheeler|scooter/.test(lower)) {
+  if (GREETING_PATTERN.test(lower)) {
+    bullets.push(`- ${t.chatHelp}`);
+  }
+  if (bullets.length === 0 && SCHOOL_PATTERN.test(lower)) {
+    bullets.push(
+      air.usAqi > 150
+        ? `- At US AQI ${air.usAqi} in ${location.name}, keep outdoor sports and play indoors, send children with a well-fitted child-size mask for the school trip if they must go, and ask the school to hold assemblies indoors.\n  ${t.impactPrefix} Cutting outdoor time at peak smog lowers a child's PM2.5 intake by ~30-50%.`
+        : `- At US AQI ${air.usAqi} in ${location.name}, school is generally fine; avoid heavy outdoor exercise near busy roads and check the AQI again before afternoon activities.\n  ${t.impactPrefix} Choosing quieter routes and timing trims commute exposure by ~15-30%.`
+    );
+  }
+  if (bullets.length === 0 && SLEEP_PATTERN.test(lower)) {
+    bullets.push(
+      `- Close windows by evening, keep the sleeping room sealed and, if you have one, run a purifier there all night.\n  ${t.impactPrefix} A sealed, filtered bedroom reduces overnight PM2.5 by ~50-80%.`
+    );
+  }
+  if (MASK_PATTERN.test(lower)) {
     bullets.push(
       `- Wear a fitted N95/FFP2 respirator outdoors (with visor down on two-wheelers) and avoid morning/dusk exercise at US AQI ${air.usAqi} in ${location.name}.\n  ${t.impactPrefix} N95 filtration blocks ~90-95% of fine PM2.5 particles.`
     );
   }
-  if (/purifier|indoor|filter|window|clean|fan|mop|road|dust|pet|kitchen/.test(lower)) {
+  if (INDOOR_PATTERN.test(lower)) {
     bullets.push(
       `- Seal windows facing busy roads or dust, wet-mop daily, wipe pet paws, and run kitchen exhaust or HEPA filtration.\n  ${t.impactPrefix} Sealing and targeted filtration cuts indoor PM2.5 by ~40-75%.`
     );
   }
-  if (/cook|lpg|wood|smoke|heat|fire|burn|stubble|cracker|garbage/.test(lower)) {
+  if (BURNING_PATTERN.test(lower)) {
     bullets.push(
       `- Avoid unvented wood/coal heating, firecrackers, and open burning (report garbage fires to your municipal helpline); cook with exhaust and pot lids.\n  ${t.impactPrefix} Eliminates acute PM2.5 surges (~100-300+ ug/m3) and saves ~400-1,000 kg CO2e/year.`
     );
@@ -287,9 +382,7 @@ export function generateRuleBasedChatReply({ message, context, language = 'en' }
     source: 'fallback',
     model: 'smogwise-rule-engine-v1',
     language: safeLang,
-    reply: [t.chatFallbackHeader(location.name, air.usAqi), '', ...bullets, '', t.disclaimer].join(
-      '\n'
-    ),
+    reply: [...header, ...bullets, '', t.disclaimer].join('\n'),
     disclaimer: t.disclaimer,
   };
 }

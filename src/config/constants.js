@@ -209,6 +209,9 @@ export const SUSTAINABLE_ALTERNATIVES = Object.freeze({
   },
 });
 
+export const GEMINI_MAX_TOKENS_CHAT = 1536;
+export const GEMINI_MAX_TOKENS_PLAN = 8192;
+
 export const PROMPT_LIMITS = Object.freeze({
   MAX_CITY_LENGTH: 80,
   MAX_CHAT_MESSAGE_LENGTH: 500,

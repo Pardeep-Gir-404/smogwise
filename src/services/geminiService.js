@@ -6,11 +6,15 @@ import {
   SMOGWISE_SYSTEM_INSTRUCTION,
 } from '../prompts/smogPrompts.js';
 import { TtlCache } from '../utils/cache.js';
+import { GEMINI_MAX_TOKENS_CHAT, GEMINI_MAX_TOKENS_PLAN } from '../config/constants.js';
+import { stripMarkdown } from '../utils/stripMarkdown.js';
 import { logger } from '../utils/logger.js';
 import { generateRuleBasedChatReply, generateRuleBasedPlan } from './ruleEngineService.js';
 
 const PLAN_DISCLAIMER =
   'Medical disclaimer: Smogwise provides educational guidance only and is not medical advice. Seek urgent care for severe breathing symptoms.';
+
+const TRUNCATED_FINISH_REASON = 'MAX_TOKENS';
 
 function createPlanCacheKey(planInput) {
   const payload = {
@@ -63,6 +67,7 @@ async function consumeGeminiStream(aiClient, model, prompt, timeoutMs, onChunk) 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let accumulated = '';
+  let finishReason = '';
   try {
     const stream = await aiClient.models.generateContentStream({
       model,
@@ -70,7 +75,7 @@ async function consumeGeminiStream(aiClient, model, prompt, timeoutMs, onChunk) 
       config: {
         systemInstruction: SMOGWISE_SYSTEM_INSTRUCTION,
         temperature: 0.4,
-        maxOutputTokens: 2048,
+        maxOutputTokens: GEMINI_MAX_TOKENS_PLAN,
         abortSignal: controller.signal,
       },
     });
@@ -80,11 +85,12 @@ async function consumeGeminiStream(aiClient, model, prompt, timeoutMs, onChunk) 
         accumulated += chunkText;
         onChunk(chunkText);
       }
+      finishReason = chunk?.candidates?.[0]?.finishReason || finishReason;
     }
     if (!accumulated.trim()) {
       throw new Error('Empty stream from Gemini.');
     }
-    return accumulated;
+    return { text: accumulated, truncated: finishReason === TRUNCATED_FINISH_REASON };
   } finally {
     clearTimeout(timer);
   }
@@ -100,7 +106,7 @@ async function consumeGeminiStream(aiClient, model, prompt, timeoutMs, onChunk) 
 export function createGeminiService({
   apiKey = '',
   model = 'gemini-2.5-flash',
-  timeoutMs = 25000,
+  timeoutMs = 45000,
   cacheTtlMs = 900000,
   client = undefined,
 }) {
@@ -125,9 +131,10 @@ export function createGeminiService({
         model,
         buildPlanPrompt(planInput),
         timeoutMs,
-        2048
+        GEMINI_MAX_TOKENS_PLAN
       );
-      const result = buildGeminiPlanResult(model, planInput.language, text);
+      const cleaned = stripMarkdown(text);
+      const result = buildGeminiPlanResult(model, planInput.language, cleaned);
       planCache.set(cacheKey, result);
       return result;
     } catch (err) {
@@ -152,7 +159,7 @@ export function createGeminiService({
       return fallback;
     }
     try {
-      const text = await consumeGeminiStream(
+      const { text, truncated } = await consumeGeminiStream(
         aiClient,
         model,
         buildPlanPrompt(planInput),
@@ -160,7 +167,11 @@ export function createGeminiService({
         onChunk
       );
       const result = buildGeminiPlanResult(model, planInput.language, text);
-      planCache.set(cacheKey, result);
+      if (truncated) {
+        logger.warn('Gemini plan hit the token limit; result not cached.');
+      } else {
+        planCache.set(cacheKey, result);
+      }
       return result;
     } catch (err) {
       logger.warn('Gemini plan stream failed; emitting fallback plan.', {
@@ -177,13 +188,14 @@ export function createGeminiService({
       return generateRuleBasedChatReply(chatInput);
     }
     try {
-      const reply = await callGeminiText(
+      const replyRaw = await callGeminiText(
         aiClient,
         model,
         buildChatContents(chatInput),
         timeoutMs,
-        1024
+        GEMINI_MAX_TOKENS_CHAT
       );
+      const reply = stripMarkdown(replyRaw);
       return {
         source: 'gemini',
         model,

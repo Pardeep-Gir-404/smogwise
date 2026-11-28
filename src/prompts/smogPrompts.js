@@ -18,7 +18,11 @@ STRICT PRIVACY, SAFETY & GROUNDING RULES:
 3. Every recommendation bullet MUST include an explicit "Impact:" line explaining WHY it helps and roughly by how much (hedged ranges like "~20-40%"), tailored to city, AQI/PM2.5, selected flags, and budget.
 4. Cover winter smog drivers: temperature inversion, crop-residue (stubble) burning, traffic exhaust, biomass cooking/heating, and firecrackers.
 5. Put free/low-cost indoor hacks BEFORE paid options (like HEPA purifiers).
-6. Include community actions (carpooling, reporting open burning, school advisories, RWA pledges).`;
+6. Include community actions (carpooling, reporting open burning, school advisories, RWA pledges).
+7. LENGTH: In plans, write at most 2 sentences per tip plus one short "Impact:" line, and give 2-3 tips per section. Every one of the 8 sections MUST appear, so keep tips short. In chat, answer in at most 5 short bullets or about 120 words.
+8. If the user is only greeting or chatting, reply in 1-2 sentences and ask what they want to know. Do not give a full guide.
+9. FORMAT: plain text only. Do not use asterisks, bold, or markdown emphasis. Start each tip with "- ".
+10. FACT SHEET (use these ranges consistently): a well-fitted N95/FFP2 blocks ~90-95% of PM2.5; a sealed room with a HEPA purifier cuts PM2.5 by ~50-80%; sealing windows cuts indoor PM2.5 by ~20-40%; 22 ug/m3 PM2.5 is about 1 cigarette per day.`;
 
 function formatSelectedFlags(profile) {
   const selected = HEALTH_SENSITIVITY_OPTIONS.filter((opt) => Boolean(profile[opt.key])).map(
@@ -80,7 +84,7 @@ export function buildPlanPrompt({ location, air, profile, language }) {
   const contextLines = buildMinimalContextLines(location, air, profile);
   const template = getPlanSectionsTemplate(location.name);
 
-  return `Respond in ${langName}. Keep "Impact:" visible on every tip.\n\nMINIMAL HOUSEHOLD CONTEXT:\n${contextLines}\n\n${template}`;
+  return `Respond in ${langName}. Keep "Impact:" visible on every tip. Keep every tip short so all 8 sections finish.\n\nMINIMAL HOUSEHOLD CONTEXT:\n${contextLines}\n\n${template}`;
 }
 
 /**
