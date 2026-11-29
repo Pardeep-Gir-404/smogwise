@@ -42,7 +42,6 @@ export function getEnvConfig() {
     geocodeCacheTtlMs: parsePositiveInt(process.env.GEOCODE_CACHE_TTL_SECONDS, 3600) * 1000,
     aiCacheTtlMs: parsePositiveInt(process.env.AI_CACHE_TTL_SECONDS, 900) * 1000,
     rateLimitWindowMs: parsePositiveInt(process.env.RATE_LIMIT_WINDOW_MS, 60000),
-    rateLimitWindowMs: parsePositiveInt(process.env.RATE_LIMIT_WINDOW_MS, 60000),
     rateLimitGeneralMax: parsePositiveInt(process.env.RATE_LIMIT_GENERAL_MAX, 100),
     rateLimitAiMax: parsePositiveInt(process.env.RATE_LIMIT_AI_MAX, 20),
   });
